@@ -341,6 +341,17 @@
     padding:10px 11px 13px;}
   .mbPane[hidden]{display:none;}
 
+  .mbEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;min-height:208px;padding:30px 12px 26px;text-align:center;
+    border:1px dashed rgba(255,120,140,.16);
+    background:linear-gradient(rgba(255,255,255,.018),rgba(255,255,255,0));}
+  .mbEmptyIco{opacity:.85;filter:drop-shadow(0 0 12px rgba(210,20,55,.45));}
+  .mbEmptyIco svg{display:block;image-rendering:pixelated;image-rendering:crisp-edges;}
+  .mbEmptyT{font-family:Galmuri11,"Black Han Sans",sans-serif;font-size:12px;
+    letter-spacing:.4px;color:#dcc6cc;text-shadow:0 1px 0 #240008;}
+  .mbEmptyP{margin:0;font-size:10.5px;line-height:1.7;color:#8f7d87;}
+  .mbEmptyP b{color:#ffcfb6;font-weight:400;}
+
   .mbVer{display:flex;align-items:center;gap:7px;margin-bottom:9px;}
   .mbVerChip{font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.5px;color:#ffd7de;
     background:rgba(200,20,50,.35);border:1px solid rgba(255,90,120,.6);padding:3px 7px;}
@@ -713,76 +724,18 @@
       </div>
       <div class="mbBody">
         <div class="mbPane" id="mbPaneNews">
-          <div class="mbVer">
-            <span class="mbVerChip">v1.0 · 밤의 기록</span>
-            <span class="mbVerDate">2026.12.13 업데이트</span>
+          <div class="mbEmpty">
+            <div class="mbEmptyIco" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="62" height="62" shape-rendering="crispEdges">
+                <path d="M6 1H10V2H11V3H12V13H11V14H10V15H6V14H5V13H4V3H5V2H6V1Z"
+                      fill="#200d16" stroke="#9a7881" stroke-width="1" stroke-linejoin="miter"/>
+                <rect x="7" y="4" width="2" height="6" fill="#7d2437"/>
+                <rect x="5" y="6" width="6" height="2" fill="#7d2437"/>
+              </svg>
+            </div>
+            <div class="mbEmptyT">아직 등록된 업데이트 내역이 없습니다.</div>
+            <p class="mbEmptyP">소장의 선물과 편지는 <b>✉️ 우편함</b> 탭에 도착해 있어요.</p>
           </div>
-
-          <section class="mbSec">
-            <div class="mbSecT">새로 열린 정보함</div>
-            <p class="mbP">메인 화면 왼쪽 위 <b>📢 업데이트</b> 버튼에서 이 정보함을 열 수 있어요. <b>✉️ 우편함</b> 탭에는 소장이 보낸 선물과 편지가 도착해 있습니다.</p>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">오리지널 무기 10종</div>
-            <div class="mbGrid">
-              <div class="mbW"><i>⛓️</i>핏빛 사슬</div>
-              <div class="mbW"><i>🕯️</i>도깨비 촛불</div>
-              <div class="mbW"><i>🌙</i>초승달 낫</div>
-              <div class="mbW"><i>🕰️</i>자정의 시계바늘</div>
-              <div class="mbW"><i>🕷️</i>핏빛 거미줄</div>
-              <div class="mbW"><i>🪞</i>그림자 거울</div>
-              <div class="mbW"><i>🦇</i>핏빛 박쥐 떼</div>
-              <div class="mbW"><i>🪦</i>비석 강타</div>
-              <div class="mbW"><i>👁️</i>심연의 눈</div>
-              <div class="mbW"><i>🌀</i>피의 소용돌이</div>
-            </div>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">진화 무기 10종 <span class="mbTag">무기 Lv.5 + 짝 패시브 2</span></div>
-            <div class="mbGrid">
-              <div class="mbW"><i>🩸</i>저주의 족쇄</div>
-              <div class="mbW"><i>🔥</i>지옥불 제단</div>
-              <div class="mbW"><i>🌕</i>만월의 단두대</div>
-              <div class="mbW"><i>⌛</i>멈춘 시간</div>
-              <div class="mbW"><i>🕸️</i>거미 여왕의 둥지</div>
-              <div class="mbW"><i>⚔️</i>칠흑의 심판</div>
-              <div class="mbW"><i>🦇</i>밤의 군주</div>
-              <div class="mbW"><i>⚰️</i>저주의 공동묘지</div>
-              <div class="mbW"><i>👁️</i>파멸의 응시</div>
-              <div class="mbW"><i>🌊</i>혈해의 심연</div>
-            </div>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">액티브 스킬 3종</div>
-            <div class="mbRow"><i>🐺</i><b>블러드 하울</b><span>음파로 밀어내고 공속·이속 폭주</span></div>
-            <div class="mbRow"><i>⚰️</i><b>철제 관짝 낙하</b><span>적이 몰린 곳에 관을 떨어뜨려 짓누름</span></div>
-            <div class="mbRow"><i>🌒</i><b>블러드 이클립스</b><span>붉은 달 아래 화면 전체 핏빛 비</span></div>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">몬스터 대폭 증원 · 사방 포위</div>
-            <p class="mbP">시간이 흐를수록 스폰이 빨라지고 한 번에 더 많이 몰려옵니다. <b>0.9초에 2마리</b>로 시작해 7분 뒤에는 <b>0.1초에 16마리</b>, 화면 위 동시 <b>560마리</b>까지. 1분마다 묘지의 왕이 깨어나고, 38초부터는 무리째 쏟아지는 <b>대규모 떼</b>, 매 분마다 사방을 빙 둘러 싸는 <b>포위 러시</b>(최대 170마리)가 옵니다.</p>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">호러 사운드</div>
-            <p class="mbP">메인·인트로와 배틀 BGM을 분리했습니다. 첫 터치에 인트로 음악이 시작되고 전투가 시작되면 배틀 BGM으로 바뀝니다. 오른쪽 위 <b>🔊</b> 버튼으로 끄고 켤 수 있어요.</p>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">화살표 튜토리얼</div>
-            <p class="mbP">첫 플레이에 이동 조이스틱과 액티브 스킬 위치를 화살표로 알려 줍니다. 한 번 보면 다시 뜨지 않아요.</p>
-          </section>
-
-          <section class="mbSec">
-            <div class="mbSecT">영구 강화 · 기록</div>
-            <p class="mbP">「강화」에서 공격력·체력·이동속도·자석을 각 10단계까지 영구히 올릴 수 있고, 최고 생존 시간·최다 킬·최고 레벨은 자동으로 저장됩니다.</p>
-          </section>
-
-          <div class="mbTip">🩸 우편함의 선물은 한 번만 받을 수 있어요. 받은 피는 「강화」에서 바로 쓸 수 있습니다.</div>
         </div>
 
         <div class="mbPane" id="mbPaneMail" hidden>
