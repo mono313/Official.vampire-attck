@@ -549,6 +549,66 @@
   @keyframes skReady{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
   .skBtn.cool{filter:saturate(.45);}
 
+  /* ================= 필살기 컷인 (암전 · 양쪽 레이저 · 스킬명) ================= */
+  #cutin{position:absolute;inset:0;z-index:46;display:none;overflow:hidden;
+    background:#030106;opacity:0;pointer-events:none;}
+  #cutin.on{display:block;}
+  #cutinFx{position:absolute;inset:0;display:block;width:100%;height:100%;}
+  #cutin .ciVig{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%,rgba(150,8,28,.24) 0%,rgba(0,0,0,0) 46%,rgba(0,0,0,.9) 100%);}
+  #cutin .ciScan{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.55;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,0) 1px 3px);}
+  #cutin .ciFlash{position:absolute;inset:0;z-index:5;background:#fff3f6;opacity:0;pointer-events:none;}
+  #cutin.anim .ciFlash{animation:ciFlash var(--ciDur,1.02s) steps(1,end) both;}
+  @keyframes ciFlash{
+    0%{opacity:.42}5%{opacity:0}
+    9%{opacity:.30}13%{opacity:0}
+    25%{opacity:.26}29%{opacity:0}
+    100%{opacity:0}
+  }
+  #cutin .ciBox{position:absolute;left:0;right:0;top:50%;z-index:4;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;
+    transform:translateY(-50%);}
+  #cutin.anim .ciBox{animation:ciBox var(--ciDur,1.02s) cubic-bezier(.16,.9,.2,1) both;}
+  @keyframes ciBox{
+    0%,17%{opacity:0;transform:translateY(-50%) scale(2.3)}
+    20%{opacity:1;transform:translateY(-50%) scale(.9)}
+    23%{transform:translateY(-50%) scale(1.07)}
+    27%,86%{opacity:1;transform:translateY(-50%) scale(1)}
+    100%{opacity:0;transform:translateY(-50%) scale(1.14)}
+  }
+  #cutin .ciTag{font-family:Galmuri11,sans-serif;font-size:9.5px;line-height:1;letter-spacing:6px;
+    color:#ff9db0;text-indent:6px;text-shadow:0 0 9px rgba(255,30,70,.95);}
+  #cutin .ciName{font-family:Galmuri11,"Black Han Sans",sans-serif;
+    font-size:clamp(26px,8.6vw,40px);line-height:1.16;letter-spacing:1px;
+    color:#fff7f9;padding:0 4px;white-space:nowrap;
+    text-shadow:-2px 0 rgba(255,18,56,.9),2px 0 rgba(70,215,255,.5),
+      0 0 14px rgba(255,44,84,.95),0 0 38px rgba(190,0,38,.85),0 3px 0 #3a0410;}
+  #cutin.anim .ciName{animation:ciGlitch var(--ciDur,1.02s) steps(1,end) both;}
+  @keyframes ciGlitch{
+    0%,19%{opacity:0}
+    20%{opacity:1;transform:translateX(-4px);
+      text-shadow:-7px 0 rgba(255,0,60,1),7px 0 rgba(70,215,255,.85),0 0 26px rgba(255,70,100,1)}
+    22%{opacity:1;transform:translateX(3px);
+      text-shadow:6px 0 rgba(255,0,60,1),-6px 0 rgba(70,215,255,.85),0 0 22px rgba(255,70,100,1)}
+    24%{opacity:1;transform:translateX(-1px);
+      text-shadow:-2px 0 rgba(255,18,56,.9),2px 0 rgba(70,215,255,.5),0 0 16px rgba(255,44,84,.95)}
+    27%,100%{opacity:1;transform:translateX(0);
+      text-shadow:-2px 0 rgba(255,18,56,.9),2px 0 rgba(70,215,255,.5),
+        0 0 14px rgba(255,44,84,.95),0 0 38px rgba(190,0,38,.85),0 3px 0 #3a0410}
+  }
+  #cutin .ciRule{width:min(76%,290px);height:2px;margin-top:2px;
+    transform:scaleX(0);transform-origin:50% 50%;
+    background:linear-gradient(90deg,rgba(255,45,85,0),#ff2d55 16%,#fff 50%,#ff2d55 84%,rgba(255,45,85,0));
+    box-shadow:0 0 12px rgba(255,40,80,.95);}
+  #cutin.anim .ciRule{animation:ciRule var(--ciDur,1.02s) cubic-bezier(.16,.9,.2,1) both;}
+  @keyframes ciRule{
+    0%,19%{transform:scaleX(0);opacity:0}
+    28%{transform:scaleX(1);opacity:1}
+    86%{transform:scaleX(1);opacity:1}
+    100%{transform:scaleX(1.08);opacity:0}
+  }
+
   /* ================= 화살표 튜토리얼 (네모 박스 없음) ================= */
   #tut{position:absolute;inset:0;z-index:28;pointer-events:none;}
   .tutStep{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -796,6 +856,19 @@
     <button class="skBtn ready" id="skEclipse" data-sk="eclipse" aria-label="블러드 이클립스">
       <span class="skI">🌒</span><span class="skN">일식</span><i class="skCd"></i><span class="skSec"></span>
     </button>
+  </div>
+
+  <!-- 필살기 컷인 : 암전 → 오른쪽·왼쪽 레이저 → 스킬명 → 원래 화면 복귀 뒤 발사 -->
+  <div id="cutin" aria-hidden="true">
+    <canvas id="cutinFx"></canvas>
+    <div class="ciVig"></div>
+    <div class="ciFlash"></div>
+    <div class="ciScan"></div>
+    <div class="ciBox">
+      <div class="ciTag" id="ciTag">필살기</div>
+      <div class="ciName" id="ciName">철제 관짝 낙하</div>
+      <div class="ciRule"></div>
+    </div>
   </div>
 
   <!-- 화살표 튜토리얼 -->
@@ -2469,6 +2542,7 @@ function diamond(x,y,s,color){
    ============================================================ */
 function resetGame(){
   MUS_LOCK = false;
+  cancelCutin();
   G.mode = 'playing';
   G.t = 0; G.level = 1; G.xp = 0; G.xpNeed = 4;
   var ps = permStats();
@@ -2523,6 +2597,7 @@ function showScreen(id){
 
 function pauseGame(){
   if (G.mode !== 'playing') return;
+  cancelCutin();
   G.mode = 'paused';
   resetStick();
   $('pauseInfo').innerHTML = '생존 <b style="color:#fff">'+fmtTime(G.t)+'</b> · 처치 <b style="color:#fff">'+G.kills+'</b> · Lv.<b style="color:#fff">'+G.level+'</b>';
@@ -2537,6 +2612,7 @@ function resumeGame(){
 }
 function gameOver(){
   if (G.mode === 'over') return;
+  cancelCutin();
   G.mode = 'over';
   G.eclipseLife = 0;
   resetStick();
@@ -3144,11 +3220,271 @@ function drawLasers(){
   }
 }
 
-function useSkill(id){
-  if (G.mode !== 'playing') return false;
-  var sk = skills[id], def = SKILLS[id];
-  if (!sk || !def) return false;
-  if (sk.cool > 0.02) return false;
+/* ============================================================
+   ⚰️ 필살기 컷인 — 암전 → 양쪽 레이저 → 스킬명 → 복귀 직후 발사
+   ============================================================ */
+var CUTIN_DUR = 1.02;                  // 컷인 전체 길이(초)
+var CI_SHOOT_R = 0.10, CI_SHOOT_L = 0.28;   // 오른쪽·왼쪽 레이저 발사 시각
+var CUTIN = {on:false, t:0, id:null, lv:1, dur:CUTIN_DUR, w:0, h:0, dpr:1,
+             wrap:null, cv:null, cx:null, nameEl:null, tagEl:null};
+
+function cutinEls(){
+  if (CUTIN.wrap) return;
+  CUTIN.wrap = $('cutin');
+  CUTIN.cv = $('cutinFx');
+  CUTIN.cx = CUTIN.cv ? CUTIN.cv.getContext('2d') : null;
+  CUTIN.nameEl = $('ciName');
+  CUTIN.tagEl = $('ciTag');
+}
+
+function cutinFit(){
+  if (!CUTIN.cv || !CUTIN.cx) return;
+  var r = CUTIN.cv.getBoundingClientRect();
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  CUTIN.w = Math.max(1, Math.round(r.width));
+  CUTIN.h = Math.max(1, Math.round(r.height));
+  CUTIN.dpr = dpr;
+  CUTIN.cv.width = Math.round(CUTIN.w * dpr);
+  CUTIN.cv.height = Math.round(CUTIN.h * dpr);
+  CUTIN.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  CUTIN.cx.imageSmoothingEnabled = false;
+}
+
+function startCutin(id, lv){
+  cutinEls();
+  if (!CUTIN.wrap || !CUTIN.cx){ castActive(id, lv); return; }   // 안전장치: 오버레이가 없으면 바로 발사
+  var def = SKILLS[id];
+  CUTIN.on = true; CUTIN.t = 0; CUTIN.id = id; CUTIN.lv = lv; CUTIN.dur = CUTIN_DUR;
+  CUTIN.nameEl.textContent = def.name;
+  CUTIN.tagEl.textContent = '필살기';
+  CUTIN.wrap.classList.remove('anim', 'on');
+  CUTIN.wrap.style.opacity = '0';
+  void CUTIN.wrap.offsetWidth;          // 강제 리플로우 → 애니메이션 재시작
+  CUTIN.wrap.classList.add('on');
+  cutinFit();
+  void CUTIN.wrap.offsetWidth;
+  CUTIN.wrap.classList.add('anim');
+  CUTIN.wrap.style.setProperty('--ciDur', CUTIN.dur + 's');
+  CUTIN.cssDur = CUTIN.dur;
+  sfx('boss');
+  try { if (navigator.vibrate) navigator.vibrate(28); } catch(e){}
+}
+
+function finishCutin(){
+  var id = CUTIN.id, lv = CUTIN.lv;
+  CUTIN.on = false; CUTIN.id = null; CUTIN.t = 0;
+  if (CUTIN.wrap){
+    CUTIN.wrap.classList.remove('anim', 'on');
+    CUTIN.wrap.style.opacity = '0';
+  }
+  if (id) castActive(id, lv);           // 검은 화면이 걷힌 직후 실제 스킬 발사 + 쿨타임 시작
+}
+
+function cancelCutin(){
+  if (!CUTIN.on) return;
+  CUTIN.on = false; CUTIN.id = null; CUTIN.t = 0;
+  if (CUTIN.wrap){
+    CUTIN.wrap.classList.remove('anim', 'on');
+    CUTIN.wrap.style.opacity = '0';
+  }
+}
+
+function updateCutin(dt){
+  CUTIN.t += dt;
+  if (CUTIN.dur !== CUTIN.cssDur){
+    CUTIN.cssDur = CUTIN.dur;
+    if (CUTIN.wrap) CUTIN.wrap.style.setProperty('--ciDur', CUTIN.dur + 's');
+  }
+  var t = CUTIN.t, D = CUTIN.dur;
+  if (CUTIN.wrap){
+    if (t < 0.07) CUTIN.wrap.style.opacity = (t / 0.07).toFixed(3);
+    else if (t >= D - 0.16) CUTIN.wrap.style.opacity = Math.max(0, (D - t) / 0.16).toFixed(3);
+    else CUTIN.wrap.style.opacity = '1';
+  }
+  cutinFrame(t);
+  if (t >= D) finishCutin();
+}
+
+/* 검은 화면 위 연출: 핏안개·월식 고리 → 오른쪽 레이저 → 왼쪽 레이저 */
+function cutinFrame(t){
+  var c = CUTIN.cx;
+  if (!c) return;
+  var W = CUTIN.w, H = CUTIN.h;
+  c.setTransform(CUTIN.dpr, 0, 0, CUTIN.dpr, 0, 0);
+  c.clearRect(0, 0, W, H);
+
+  var mx = W * 0.5, my = H * 0.5;
+
+  /* 중앙에서 번지는 핏안개 */
+  var mist = c.createRadialGradient(mx, my, 0, mx, my, Math.max(W, H) * 0.62);
+  mist.addColorStop(0, 'rgba(122,6,26,0.42)');
+  mist.addColorStop(0.44, 'rgba(54,2,14,0.26)');
+  mist.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = mist;
+  c.fillRect(0, 0, W, H);
+
+  /* 이름 뒤로 번지는 핏빛 후광 */
+  var mo = clamp((t - 0.04) / 0.30, 0, 1);
+  if (mo > 0){
+    var fadeOut = t > CUTIN.dur - 0.26 ? clamp(1 - (t - (CUTIN.dur - 0.26)) / 0.26, 0, 1) : 1;
+    var ma = mo * fadeOut;
+    var hr = Math.min(W, H) * 0.52;
+    var hg = c.createRadialGradient(mx, my, 0, mx, my, hr);
+    hg.addColorStop(0, 'rgba(150,80,96,' + (0.20 * ma).toFixed(3) + ')');
+    hg.addColorStop(0.40, 'rgba(180,22,50,' + (0.16 * ma).toFixed(3) + ')');
+    hg.addColorStop(1, 'rgba(120,0,24,0)');
+    c.fillStyle = hg;
+    c.fillRect(0, 0, W, H);
+  }
+
+  /* 양쪽으로 뻗는 레이저 — 오른쪽 먼저, 이어서 왼쪽 */
+  ciBeam(c, W, H, H * 0.375, 1, CI_SHOOT_R, t);
+  ciBeam(c, W, H, H * 0.625, -1, CI_SHOOT_L, t);
+}
+
+/* 화면 중앙에서 한 방향으로 뻗는 도트 레이저 */
+function ciBeam(c, W, H, y, dir, t0, t){
+  var lt = t - t0;
+  if (lt < 0) return;
+  var D = CUTIN.dur;
+  var grow = clamp(lt / 0.16, 0, 1);
+  var reach = 1 - Math.pow(1 - grow, 3);
+  var maxLen = W * 0.5 + 20;
+  var len = Math.max(2, maxLen * reach);
+  var x0 = W * 0.5;
+  var xl = dir > 0 ? x0 : x0 - len;
+  var outT = D - 0.26;
+  var fade = t > outT ? clamp(1 - (t - outT) / 0.22, 0, 1) : 1;
+  var punch = Math.exp(-lt * 8);
+  var bodyH = 10 + 14 * punch;
+  var coreH = 3 + 4 * punch;
+  var cyc = t * 24;
+
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+
+  /* 바깥 붉은 안개 — 양 끝이 가늘게 떨어지는 렌즈 모양 */
+  var tipX = x0 + dir * len;
+  var hh = bodyH * 2.3;
+  c.save();
+  c.beginPath();
+  c.moveTo(x0, y - hh * 0.13);
+  c.quadraticCurveTo(x0 + dir * len * 0.42, y - hh * 0.62, tipX, y - hh * 0.04);
+  c.lineTo(tipX, y + hh * 0.04);
+  c.quadraticCurveTo(x0 + dir * len * 0.42, y + hh * 0.62, x0, y + hh * 0.13);
+  c.closePath();
+  c.clip();
+  var g = c.createLinearGradient(x0, 0, tipX, 0);
+  g.addColorStop(0, 'rgba(255,120,145,' + (0.42 * fade).toFixed(3) + ')');
+  g.addColorStop(0.35, 'rgba(238,22,58,' + (0.30 * fade).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(255,40,80,0)');
+  c.fillStyle = g;
+  c.fillRect(xl, y - hh, len, hh * 2);
+  c.restore();
+  /* 발사 지점의 늘 붙어 있는 발광 — 빔 시작부 이음새를 가린다 */
+  var og = c.createRadialGradient(x0, y, 0, x0, y, 30 + bodyH);
+  og.addColorStop(0, 'rgba(255,255,255,' + (0.75 * fade).toFixed(3) + ')');
+  og.addColorStop(0.35, 'rgba(255,120,145,' + (0.45 * fade).toFixed(3) + ')');
+  og.addColorStop(1, 'rgba(255,24,60,0)');
+  c.fillStyle = og;
+  c.fillRect(x0 - (30 + bodyH), y - (30 + bodyH), (30 + bodyH) * 2, (30 + bodyH) * 2);
+  /* 뻗어 나가는 끝의 에너지 머리 */
+  if (reach < 0.995){
+    var tr = 18 + 10 * punch;
+    var tg = c.createRadialGradient(tipX, y, 0, tipX, y, tr);
+    tg.addColorStop(0, 'rgba(255,255,255,' + (0.8 * fade).toFixed(3) + ')');
+    tg.addColorStop(0.4, 'rgba(255,110,140,' + (0.45 * fade).toFixed(3) + ')');
+    tg.addColorStop(1, 'rgba(255,24,60,0)');
+    c.fillStyle = tg;
+    c.fillRect(tipX - tr, y - tr, tr * 2, tr * 2);
+  }
+
+  /* 붉은 몸통 + 흰 코어 */
+  c.globalAlpha = fade;
+  c.fillStyle = '#ff2448';
+  c.fillRect(xl, y - bodyH * 0.5, len, bodyH);
+  c.fillStyle = '#ff8fa1';
+  c.fillRect(xl, y - bodyH * 0.22, len, bodyH * 0.44);
+  c.globalAlpha = 0.92 * fade;
+  c.fillStyle = '#ffffff';
+  c.fillRect(xl, y - coreH * 0.5, len, coreH);
+  c.globalAlpha = 1;
+
+  /* 3px 도트 코어 — 전장 레이저와 같은 픽셀 결 */
+  var step = 4;
+  for (var x = 0; x < len; x += step){
+    var k = 1 - (x / len) * 0.35;
+    var jy = Math.round(Math.sin(x * 0.15 + cyc) * 1.2);
+    c.globalAlpha = fade * k * (x % 8 === 0 ? 1 : 0.72);
+    c.fillStyle = '#ffffff';
+    c.fillRect(xl + x, y + jy - coreH * 0.5, 3, Math.max(2, Math.round(coreH)));
+  }
+  c.globalAlpha = 1;
+
+  /* 빔을 타고 흐르는 빛 덩어리 */
+  for (var b = 0; b < 4; b++){
+    var bp = (t * 1.9 + b * 0.25) % 1;
+    var bx = dir > 0 ? x0 + bp * len : x0 - bp * len;
+    var rr = 9 + 5 * Math.sin(t * 26 + b * 1.7);
+    var bg = c.createRadialGradient(bx, y, 0, bx, y, rr);
+    bg.addColorStop(0, 'rgba(255,255,255,' + (0.58 * fade).toFixed(3) + ')');
+    bg.addColorStop(0.45, 'rgba(255,120,145,' + (0.32 * fade).toFixed(3) + ')');
+    bg.addColorStop(1, 'rgba(255,30,70,0)');
+    c.fillStyle = bg;
+    c.fillRect(bx - rr, y - rr, rr * 2, rr * 2);
+  }
+
+  /* 빔에서 갈라지는 잔번개 */
+  c.strokeStyle = 'rgba(255,214,224,' + (0.75 * fade).toFixed(3) + ')';
+  c.lineWidth = 1;
+  for (var s = 0; s < 5; s++){
+    var fx = xl + ((s + 0.5) / 5) * len;
+    var up = (s % 2 ? 1 : -1);
+    c.globalAlpha = fade * 0.45;
+    c.beginPath();
+    c.moveTo(fx, y);
+    c.lineTo(fx + dir * 6, y + up * (9 + (s * 4) % 12));
+    c.lineTo(fx + dir * 2, y + up * (18 + (s * 7) % 16));
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+
+  /* 발사 순간 중앙 섬광 */
+  if (lt < 0.34){
+    var pa = 1 - lt / 0.34;
+    var pr = 18 + 96 * (lt / 0.34);
+    var pg = c.createRadialGradient(x0, y, 0, x0, y, pr);
+    pg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * pa).toFixed(3) + ')');
+    pg.addColorStop(0.34, 'rgba(255,110,135,' + (0.5 * pa).toFixed(3) + ')');
+    pg.addColorStop(1, 'rgba(255,24,60,0)');
+    c.fillStyle = pg;
+    c.fillRect(x0 - pr, y - pr, pr * 2, pr * 2);
+  }
+
+  /* 화면 끝에 닿는 순간의 폭발 */
+  if (reach > 0.97){
+    var ea = clamp(1 - (lt - 0.16) / 0.30, 0, 1);
+    if (ea > 0){
+      var ex = x0 + dir * maxLen;
+      var er = 34 + 26 * (1 - ea);
+      var eg2 = c.createRadialGradient(ex, y, 0, ex, y, er);
+      eg2.addColorStop(0, 'rgba(255,255,255,' + (0.68 * ea).toFixed(3) + ')');
+      eg2.addColorStop(0.45, 'rgba(255,90,120,' + (0.38 * ea).toFixed(3) + ')');
+      eg2.addColorStop(1, 'rgba(255,20,50,0)');
+      c.fillStyle = eg2;
+      c.fillRect(ex - er, y - er * 1.4, er * 2, er * 2.8);
+    }
+  }
+
+  c.restore();
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = 'source-over';
+}
+
+/* 실제 발사 — 컷인이 걷힌 뒤에만 불린다 */
+function castActive(id, lv){
+  var sk = skills[id];
+  if (!sk) return false;
   sk.max = skillCd(id, sk.lv);
   sk.cool = sk.max;
   if (id === 'coffin') castCoffin(sk.lv);
@@ -3156,7 +3492,17 @@ function useSkill(id){
   else castHowl(sk.lv);
   fireLasers(sk.lv);
   updateSkillUI(true);
+  return true;
+}
+
+function useSkill(id){
+  if (G.mode !== 'playing') return false;
+  if (CUTIN.on) return false;                       // 컷인 중복 방지
+  var sk = skills[id], def = SKILLS[id];
+  if (!sk || !def) return false;
+  if (sk.cool > 0.02) return false;
   if (TUT.step === 2) tutFinish();
+  startCutin(id, sk.lv);                            // 암전 → 레이저 → 스킬명 → 복귀 뒤 castActive
   return true;
 }
 
@@ -5716,7 +6062,8 @@ function loop(now){
   if (dt > 0.05) dt = 0.05;
 
   if (G.mode === 'playing'){
-    update(dt);
+    if (CUTIN.on) updateCutin(dt);      // 컷인 동안 시뮬레이션 정지
+    else update(dt);
   } else if (G.mode === 'title'){
     skyTick(dt);
   } else if (G.mode === 'over'){
@@ -6027,6 +6374,7 @@ window.__vs = {
   perm: perm, permStats: permStats, openUpgrades: openUpgrades, buy: buyUpgrade,
   renderUpgrades: renderUpgrades, loading: function(){ return ldOn; },
   skills: skills, useSkill: useSkill, castCoffin: castCoffin, castHowl: castHowl, castEclipse: castEclipse,
+  cutin: CUTIN, cutinState: function(){ return {on:CUTIN.on, t:+CUTIN.t.toFixed(3), id:CUTIN.id, dur:CUTIN.dur}; },
   novas: novas, chains: chains, lasers: lasers, fireLasers: fireLasers, flames: flames, webs: webs, slashes: slashes, coffins: coffins, SKILLS: SKILLS, tut: TUT,
   tombs: tombs, eyes: eyes, vortexes: vortexes, WEAPONS: WEAPONS, EVO: EVO, WEAPON_IDS: WEAPON_IDS,
   spawnCurve: spawnCurve, buildChoices: buildChoices, cardInfo: cardInfo, weaponTip: weaponTip,
