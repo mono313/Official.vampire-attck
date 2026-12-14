@@ -6213,6 +6213,11 @@ function drawPlayer(){
 
   drawShadow(x, y+1, 7, 3, 0.4);
 
+  // 어두운 캐릭터도 전장에서 놓치지 않도록 발밑에 옅은 핏빛 링
+  ctx.globalAlpha = 0.22 * blink;
+  ellipse(x, y-1, 7, 2.6, '#ff3355');
+  ctx.globalAlpha = blink;
+
   // 선택한 캐릭터(100종)의 도트 외형 — 상체만 숨쉬듯 1px 흔들고 발은 붙인다
   var spr = charSprite(CHARS[curChar]);
   if (spr){
