@@ -453,6 +453,120 @@
     font-size:10px;color:#a2919b;}
   .mbCoinNow b{font-size:12px;color:#ffd76a;font-weight:400;}
 
+
+  /* ================= 캐릭터 100종 ================= */
+  .tBtnRow{display:flex;gap:8px;width:100%;max-width:322px;margin-top:11px;}
+  .tBtnRow .btnUp{margin-top:0;flex:1 1 60%;width:auto;max-width:none;min-width:0;padding-left:0;padding-right:0;}
+  .tBtnRow .btnUp .buCoin{right:5px;padding:3px 4px;font-size:9px;}
+  .btnChar{
+    flex:1 1 40%;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+    padding:15px 0 13px;border-radius:2px;min-width:0;
+    font-family:Galmuri11,"Black Han Sans",sans-serif;font-size:13px;letter-spacing:2px;color:#e7d3c4;
+    background:linear-gradient(#3a2434 0%,#1a0f17 55%,#0c070c 100%);
+    border:2px solid #6a4356;
+    box-shadow:0 4px 0 #060509,0 0 14px rgba(0,0,0,.8),
+      inset 0 1px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.75);
+    text-shadow:0 1px 2px #000;
+  }
+  .btnChar:active{transform:translateY(2px);filter:brightness(1.2);}
+  .btnChar .bcIco{font-size:13px;letter-spacing:0;}
+
+  #scrChar{
+    flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;
+    padding:calc(var(--pt) + 10px) calc(var(--pr) + 10px) calc(var(--pb) + 8px) calc(var(--pl) + 10px);
+    overflow:hidden;touch-action:pan-y;
+  }
+  .chHead{display:flex;align-items:center;gap:8px;}
+  .chTitle{flex:1;font-family:"Black Han Sans",Galmuri11,sans-serif;font-size:24px;letter-spacing:6px;
+    color:#fff0ea;text-shadow:0 0 18px rgba(220,20,50,.85),0 3px 0 #33000a;}
+  .chSub{font-family:Galmuri11,monospace;font-size:9.5px;color:#b394a6;letter-spacing:.3px;}
+  .chFilters{display:flex;gap:4px;overflow-x:auto;padding:1px 0 3px;touch-action:pan-x;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .chFilters::-webkit-scrollbar{display:none;}
+  .chChip{flex:0 0 auto;padding:5px 8px;font-family:Galmuri11,monospace;font-size:9.5px;color:#b9a6b0;
+    background:rgba(255,255,255,.04);border:1px solid rgba(239,230,210,.16);}
+  .chChip.on{color:#fff2ea;background:linear-gradient(#a1142c,#5c0616);border-color:#ff5f74;}
+  .chScroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    touch-action:pan-y;overscroll-behavior:contain;}
+  .chGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:2px 2px 16px;}
+  .chCell{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 4px 6px;background:linear-gradient(#1a1119,#0b070c);border:1px solid #35242f;}
+  .chCell.own{border-color:#7a4056;}
+  .chCell.cur{border-color:#ffb347;
+    box-shadow:0 0 14px rgba(255,179,71,.45),inset 0 0 18px rgba(255,140,40,.12);}
+  .chCell:active{filter:brightness(1.15);}
+  .chCell canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;}
+  .chCellN{font-family:Galmuri11,sans-serif;font-size:10px;line-height:1.2;color:#f0e0d6;
+    text-align:center;min-height:12px;}
+  .chCellP{font-family:Galmuri11,monospace;font-size:9px;color:#ffb0bd;}
+  .chCell.locked canvas{filter:brightness(.66) saturate(.8);}
+  .chCell.locked .chCellN{color:#b6a6b0;}
+  .chCell.cur .chCellP{color:#ffd76a;}
+
+  .chDetail{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+    padding:calc(var(--pt) + 12px) 12px calc(var(--pb) + 12px);
+    background:radial-gradient(circle at 50% 34%,rgba(40,8,22,.97),rgba(4,1,6,.99) 72%);}
+  .chDetail[hidden]{display:none;}
+  .chDCard{width:100%;max-width:362px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    touch-action:pan-y;text-align:center;padding:14px 14px 12px;
+    background:linear-gradient(#180d14,#0a050a);border:2px solid #a8908c;
+    box-shadow:0 0 0 3px #2b0411,0 14px 34px rgba(0,0,0,.9),inset 0 0 28px rgba(140,6,28,.35);
+    animation:mbIn .14s steps(3);}
+  .chDName{font-family:"Black Han Sans",Galmuri11,sans-serif;font-size:22px;letter-spacing:2px;
+    color:#fff2ec;text-shadow:0 0 14px rgba(220,30,60,.8),0 2px 0 #2b0008;}
+  .chDSub{font-family:Galmuri11,monospace;font-size:9.5px;color:#c08fa0;margin-top:4px;}
+  .chDBig{display:block;margin:6px auto 4px;image-rendering:pixelated;
+    filter:drop-shadow(0 6px 14px rgba(200,20,50,.35));}
+  .chDBonus{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 2px;}
+  .chB{font-family:Galmuri11,monospace;font-size:10px;color:#ffe08a;
+    background:rgba(232,182,76,.12);border:1px solid rgba(232,182,76,.4);padding:3px 6px;}
+  .chDDesc{font-size:11.5px;line-height:1.7;color:#bda9b3;margin:8px 0 12px;}
+  .chBtn{display:block;width:100%;padding:12px;border-radius:2px;
+    font-family:Galmuri11,"Black Han Sans",sans-serif;font-size:14px;letter-spacing:1px;color:#fff6f0;
+    background:linear-gradient(#c8183a,#7a0a20);border:2px solid #ff6d84;
+    box-shadow:0 3px 0 #2a0008,0 0 20px rgba(220,20,54,.4);}
+  .chBtn:active{transform:translateY(2px);filter:brightness(1.12);}
+  .chBtn.alt{background:linear-gradient(#33313b,#121016);border-color:#55525e;color:#cbbdb4;
+    box-shadow:0 3px 0 #060509;}
+  .chBtn:disabled{background:#181218;border-color:#3a2a33;color:#6f6069;box-shadow:none;
+    transform:none;filter:none;}
+  .chBtn + .chBtn{margin-top:7px;}
+
+  /* ================= 업적 ================= */
+  #scrUp{touch-action:pan-y;}
+  .upTabs{display:flex;gap:5px;margin:0 0 10px;}
+  .upTab{flex:1;padding:9px 4px;font-family:Galmuri11,sans-serif;font-size:11px;letter-spacing:.5px;
+    color:#a2909b;background:rgba(255,255,255,.04);border:1px solid rgba(239,230,210,.16);}
+  .upTab.on{color:#fff3ec;background:linear-gradient(#a1142c,#5c0616);border-color:#ff5f74;
+    text-shadow:0 1px 0 #2b0008;}
+  .upPane[hidden]{display:none;}
+  .achTop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 7px;
+    font-family:Galmuri11,monospace;font-size:9.5px;color:#c9a7b2;}
+  .achList{display:flex;flex-direction:column;gap:6px;max-height:56vh;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-right:2px;}
+  .achRow{display:flex;align-items:center;gap:8px;padding:8px;
+    background:linear-gradient(#1c1219,#0b070c);border:1px solid #35242f;}
+  .achRow.done{border-color:#7a5a2a;background:linear-gradient(#241a12,#0d0806);}
+  .achRow.got{opacity:.52;}
+  .achIco{flex:0 0 26px;text-align:center;font-size:16px;}
+  .achBody{flex:1;min-width:0;}
+  .achName{display:flex;align-items:center;gap:5px;font-family:Galmuri11,sans-serif;
+    font-size:11.5px;color:#f2e2d8;}
+  .achName span{font-family:Galmuri11,monospace;font-size:9px;color:#ffd76a;}
+  .achDesc{margin-top:2px;font-size:9.5px;line-height:1.4;color:#9d8b95;}
+  .achBar{position:relative;height:4px;margin-top:5px;background:#2a1a22;overflow:hidden;}
+  .achBar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c81e3a,#ff7a90);}
+  .achRow.done .achBar i{background:linear-gradient(90deg,#e8b64c,#ffe6a8);}
+  .achProg{margin-top:3px;font-family:Galmuri11,monospace;font-size:8.5px;color:#8f7d87;}
+  .achBtn{flex:0 0 auto;min-width:58px;padding:7px 5px;font-family:Galmuri11,monospace;font-size:10px;
+    color:#ffeae3;background:linear-gradient(#a81228,#5b0515);border:1px solid #ff5f74;
+    box-shadow:0 2px 0 #22000a;}
+  .achBtn:active{transform:translateY(1px);filter:brightness(1.15);}
+  .achBtn:disabled{background:#191218;border-color:#3a2a33;color:#6a5a64;box-shadow:none;
+    transform:none;filter:none;}
+  .achNote{margin-top:10px;padding:9px 10px;font-size:10px;line-height:1.65;color:#ffd9b0;
+    background:rgba(232,182,76,.08);border-left:2px solid rgba(232,182,76,.75);}
+
   /* ================= 영구 강화 ================= */
   #scrUp{background:radial-gradient(circle at 50% 26%,rgba(46,7,18,.94),rgba(4,1,6,.985) 72%);}
   .upCard{width:100%;max-width:410px;}
@@ -705,7 +819,10 @@
       <p class="tTag">밤이 오면, 피가 뛴다</p>
       <div class="tGrow"></div>
       <button class="btnStart" id="btnStart">시작하기</button>
-      <button class="btnUp" id="btnUp">강화<span class="buCoin">🩸 <b id="coinTop">0</b></span></button>
+      <div class="tBtnRow">
+        <button class="btnUp" id="btnUp">강화<span class="buCoin">🩸 <b id="coinTop">0</b></span></button>
+        <button class="btnChar" id="btnChar"><span class="bcIco">👤</span>캐릭터</button>
+      </div>
     </div>
     <button id="btnSnd" aria-label="소리 켜기/끄기">🔊</button>
     <button id="btnNews" aria-label="업데이트 정보함">
@@ -714,7 +831,7 @@
     </button>
   </div>
 
-  <!-- 영구 강화 -->
+  <!-- 영구 강화 · 업적 -->
   <div class="screen" id="scrUp" hidden>
     <div class="upCard">
       <div class="upHead">
@@ -722,9 +839,50 @@
         <div class="upCoin">🩸 피의 코인 <b id="upCoin">0</b></div>
       </div>
       <div class="upSub">피의 코인으로 영구히 강해진다</div>
-      <div class="upList" id="upList"></div>
+      <div class="upTabs">
+        <button class="upTab on" id="upTabStat">⚔️ 능력치 강화</button>
+        <button class="upTab" id="upTabAch">🏆 업적</button>
+      </div>
+      <div class="upPane" id="upPaneStat">
+        <div class="upList" id="upList"></div>
+        <div class="upNote">🩸 피의 코인은 게임에서 적을 처치하고 오래 버틸수록 쌓여요</div>
+      </div>
+      <div class="upPane" id="upPaneAch" hidden>
+        <div class="achTop"><span id="achTally">달성 0 / 26</span><span>수령한 보상은 바로 코인에 더해져요</span></div>
+        <div class="achList" id="achList"></div>
+        <div class="achNote">💡 업적을 달성하면 피의 코인을 획득할 수 있습니다. 획득한 피로 새로운 캐릭터를 해금하고 능력을 강화해 보세요!</div>
+      </div>
       <button class="upClose" id="upClose">돌아가기</button>
-      <div class="upNote">🩸 피의 코인은 게임에서 적을 처치하고 오래 버틸수록 쌓여요</div>
+    </div>
+  </div>
+
+  <!-- 캐릭터 100종 -->
+  <div class="screen" id="scrChar" hidden>
+    <div class="chHead">
+      <div class="chTitle">캐릭터</div>
+      <div class="upCoin">🩸 <b id="chCoin">0</b></div>
+      <button class="mbX" id="chClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="chSub" id="chCurLine">현재 · 방랑자 잭</div>
+    <div class="chFilters" id="chFilters">
+      <button class="chChip on" data-f="all">전체 100</button>
+      <button class="chChip" data-f="0">일반 20</button>
+      <button class="chChip" data-f="1">숙련 20</button>
+      <button class="chChip" data-f="2">전문 20</button>
+      <button class="chChip" data-f="3">전설 20</button>
+      <button class="chChip" data-f="4">신화 20</button>
+    </div>
+    <div class="chScroll" id="chScroll"><div class="chGrid" id="chGrid"></div></div>
+    <div class="chDetail" id="chDetail" hidden>
+      <div class="chDCard">
+        <div class="chDName" id="chDName">—</div>
+        <div class="chDSub" id="chDSub"></div>
+        <canvas class="chDBig" id="chBig" width="112" height="168"></canvas>
+        <div class="chDBonus" id="chDBonus"></div>
+        <div class="chDDesc" id="chDDesc"></div>
+        <button class="chBtn" id="chAct">선택하기</button>
+        <button class="chBtn alt" id="chDClose">닫기</button>
+      </div>
     </div>
   </div>
 
@@ -814,16 +972,16 @@
             <button class="mbBackBtn" id="mbMailBack">← 우편함</button>
             <div class="mbLetter">
               <div class="mbLetterHead">🩸 소장의 편지</div>
-              <p>Vampire Attack을 플레이해 주셔서 감사합니다! 어두운 밤을 이겨내는 헌터님께 소장이 편지와 피 100개를 보냅니다. '강화' 화면에서 더 강해져서 몰려오는 어둠을 쓸어버리세요!</p>
+              <p>Vampire Attack을 플레이해 주셔서 감사합니다! 어두운 밤을 이겨내는 헌터님께 소장이 편지와 피 25개를 보냅니다. '강화' 화면에서 더 강해져서 몰려오는 어둠을 쓸어버리세요!</p>
               <div class="mbSign">— 소장 드림</div>
               <div class="mbSeal">🩸</div>
             </div>
             <div class="mbReward" id="mbReward">
               <span class="mbRewardIco">🩸</span>
-              <span class="mbRewardTxt"><b>피의 코인</b><span>× 100</span></span>
-              <span class="mbGain" id="mbGain" hidden>+100 획득!</span>
+              <span class="mbRewardTxt"><b>피의 코인</b><span>× 25</span></span>
+              <span class="mbGain" id="mbGain" hidden>+25 획득!</span>
             </div>
-            <button class="mbClaim" id="mbClaim">선물 받기 (🩸 100개)</button>
+            <button class="mbClaim" id="mbClaim">선물 받기 (🩸 25개)</button>
             <div class="mbClaimNote" id="mbClaimNote">받은 피는 메인 화면 「강화」에서 바로 쓸 수 있어요</div>
             <div class="mbCoinNow">지금 가진 피의 코인 <b id="mbCoinNow">0</b></div>
           </div>
@@ -2392,17 +2550,22 @@ function savePerm(k){
   try { localStorage.setItem(PERM_KEY[k], String(perm[k])); } catch(e){}
 }
 function renderCoin(){
-  var a = $('coinTop'), b = $('upCoin');
+  var a = $('coinTop'), b = $('upCoin'), c = $('chCoin');
   if (a) a.textContent = String(perm.coin);
   if (b) b.textContent = String(perm.coin);
+  if (c) c.textContent = String(perm.coin);
 }
 function upCost(lv){ return 3 + lv*2; }
 function permStats(){
+  var cb = charBonus();
   return {
-    dmgMul: 1 + 0.06*perm.power,
-    maxHp: 120 + 10*perm.heart,
-    moveMul: 1 + 0.04*perm.boots,
-    magnetMul: 1 + 0.10*perm.magnet
+    dmgMul: (1 + 0.06*perm.power) * (1 + (cb.dmg || 0)/100),
+    maxHp: Math.round((120 + 10*perm.heart) * (1 + (cb.hp || 0)/100)),
+    moveMul: (1 + 0.04*perm.boots) * (1 + (cb.spd || 0)/100),
+    magnetMul: (1 + 0.10*perm.magnet) * (1 + (cb.mag || 0)/100),
+    cdMul: Math.max(0.35, 1 - (cb.cd || 0)/100),
+    regen: (cb.regen || 0),
+    coinMul: 1 + (cb.coin || 0)/100
   };
 }
 function renderUpgrades(){
@@ -2428,7 +2591,7 @@ function renderUpgrades(){
   renderCoin();
 }
 function openUpgrades(){
-  renderUpgrades();
+  setUpTab('stat');
   showScreen('scrUp');
 }
 function buyUpgrade(id){
@@ -2446,11 +2609,670 @@ function buyUpgrade(id){
   perm[id] = lv + 1;
   savePerm('coin');
   savePerm(id);
+  stats.upgrades++;
+  statsMark();
   sfx('evo');
   renderUpgrades();
   toast('🩸 ' + u.name + ' Lv.' + perm[id] + ' 강화!', 1500);
 }
 
+
+/* ============================================================
+   캐릭터 100종 — 팔레트 · 데이터
+   ============================================================ */
+var CH_PAL = [
+  {s:"#e8d6b6",h:"#2a2233",c:"#33224f",c2:"#1c1330",t:"#8b2f4a",e:"#ff4d6d"},
+  {s:"#f0d3bc",h:"#3a0d18",c:"#7a1024",c2:"#3d0410",t:"#ff8f9e",e:"#ff2233"},
+  {s:"#efe6d2",h:"#a89a7a",c:"#d9cdb0",c2:"#8d8268",t:"#6b4a2f",e:"#cf4a3a"},
+  {s:"#cbb8d6",h:"#1a1526",c:"#2b2350",c2:"#171024",t:"#5d4b9e",e:"#b18cff"},
+  {s:"#cfe0b0",h:"#23331a",c:"#2f4a22",c2:"#16240f",t:"#8bd14a",e:"#d4ff3a"},
+  {s:"#f2dcb4",h:"#6b4a12",c:"#b8892a",c2:"#5c3d08",t:"#ffe08a",e:"#ffcf4a"},
+  {s:"#dceaf6",h:"#2a4a66",c:"#4a7fa8",c2:"#1e3a52",t:"#a8e6ff",e:"#5fd8ff"},
+  {s:"#f0c9a8",h:"#4a1a08",c:"#a83a10",c2:"#521004",t:"#ffa24a",e:"#ff6a00"},
+  {s:"#e2cfe8",h:"#3d1245",c:"#6b2a7a",c2:"#2c0a34",t:"#d38aff",e:"#e05aff"},
+  {s:"#d6d0b0",h:"#2a2a18",c:"#4a4a26",c2:"#22220f",t:"#9aa84a",e:"#c8ff6a"},
+  {s:"#e8c9a8",h:"#5a2a10",c:"#8a4a24",c2:"#3d1c08",t:"#e8a06a",e:"#ff8844"},
+  {s:"#e6e9ee",h:"#4a4f5a",c:"#9aa4b2",c2:"#4a515c",t:"#dfe6f0",e:"#7fd0ff"},
+  {s:"#9a9aae",h:"#23233a",c:"#3a3a52",c2:"#191926",t:"#6a6a86",e:"#ff3a56"},
+  {s:"#f2d6c8",h:"#5a0a14",c:"#b81a34",c2:"#4a0410",t:"#ffd0d6",e:"#ff1a3c"},
+  {s:"#e0dcc4",h:"#143a2a",c:"#2a6b52",c2:"#0f2a1e",t:"#7ae0b8",e:"#3affc0"},
+  {s:"#e8d0e0",h:"#3a1444",c:"#5c2470",c2:"#240a2e",t:"#c88aff",e:"#ff6ad0"},
+  {s:"#e8d2a8",h:"#6b5a2a",c:"#a89060",c2:"#5a4a24",t:"#ffe6a8",e:"#ffb84a"},
+  {s:"#d0cad6",h:"#22263a",c:"#3a4460",c2:"#161a28",t:"#8fa8ff",e:"#6ad0ff"},
+  {s:"#f6d8d0",h:"#6a1a34",c:"#c04a6a",c2:"#5a0a1e",t:"#ffb0c0",e:"#ff5a8a"},
+  {s:"#c0b0d2",h:"#140a20",c:"#39205c",c2:"#1b0f2c",t:"#8c5ae0",e:"#c84aff"}
+];
+
+var CH_NAMES = [
+  "방랑자 잭","등불 든 소년 토비","마을 파수꾼 톰","초보 사냥꾼 릴리","묘지기 고블",
+  "촛불 수도사 베른","밀렵꾼 베스","사냥개 조련사 로이","의사의 조수 니나","베테랑 용병 케인",
+  "견습 뱀파이어 헌터","은장도 결투가","밤순찰자 세라","저주받은 농민","늪지 사냥꾼",
+  "성전 기사 도련님","무덤 도굴꾼","검은 사냥개","핏빛 사냥꾼","은빛 십자 수도사",
+  "그림자 사냥꾼","핏빛 암살자","강령술사 견습","흑마법사 모르간","성기사 알빈",
+  "늑대인간","저주받은 기사","프랑켄슈타인","밤의 귀족","백작 부인 카르멘",
+  "사신의 사자","피의 성직자","해골 기사","흡혈귀 백작","달의 무희",
+  "심연의 수도사","폭풍 소환사","뼈의 대장장이","핏빛 광대","그림자 군주",
+  "몰락한 성왕","서리 여왕","불꽃 심문관","독니 공작","망자의 지휘관",
+  "검은 성배의 기사","붉은 달의 사제","천둥의 집행자","심연의 지배자","백골의 왕",
+  "몽환의 마녀","별을 삼킨 자","황혼의 처형인","영원의 감시자","재의 군주",
+  "잠식된 성자","핏빛 여왕","심판의 대천사","공허의 사냥꾼","밤의 군주",
+  "혈계의 시조","월식의 화신","영겁의 사신","붉은 성좌","심연의 눈",
+  "종말의 기수","무명의 신","검은 태양","별의 포식자","고요의 군주",
+  "잊힌 왕좌","영원한 밤","피의 신","재앙의 화신","천년의 마도왕",
+  "달빛의 잔영","끝없는 굶주림","붉은 서약","죽음의 서곡","검은 성흔",
+  "심연의 왕관","영겁의 불꽃","백야의 지배자","피로 쓴 예언","밤의 종말",
+  "최후의 헌터","혈월의 군주","영원의 어둠","종말의 목격자","피의 왕좌",
+  "천상의 심판자","서약의 수호자","영겁의 항해자","붉은 달의 왕","무한의 그림자",
+  "심판의 종소리","별의 어머니","끝의 기록자","태초의 어둠","피의 대군주"
+];
+
+var CH_DESC = [
+  "아무것도 가진 것 없는 떠돌이. 이제 막 밤에 발을 들였다.",
+  "손때 묻은 등불 하나로 어둠을 밀어낸다. 빛이 닿는 곳은 아직 안전하다.",
+  "성문을 지키던 평범한 파수꾼. 창끝이 아직 조금 떨린다.",
+  "숲에서 자란 사냥꾼. 박쥐 한 마리쯤은 겁내지 않는다.",
+  "묘비 사이를 걷는 삽잡이. 죽은 자의 냄새를 맡는다.",
+  "기도 대신 촛불을 든 수도사. 작은 불꽃이 그의 신앙이다.",
+  "그물과 덫의 명수. 어둠 속에서 먼저 움직인다.",
+  "이빨을 드러내는 사냥개와 함께 달린다. 짐승의 본능을 빌린다.",
+  "핏빛이 밴 앞치마. 수술칼이 곧 무기다.",
+  "은퇴한 용병이 다시 칼을 잡았다. 늙었지만 칼은 살아 있다.",
+  "말뚝과 성수를 든 견습 헌터. 첫 사냥에 나선다.",
+  "검은 장갑과 은빛 칼날. 결투에서 진 적이 없다.",
+  "지붕 위를 걷는 순찰자. 발소리가 나지 않는다.",
+  "저주로 뒤틀린 몸. 그래도 낫은 놓지 않았다.",
+  "독 늪에서 살아남았다. 흐르는 피마저 독이 되었다.",
+  "성전의 이름으로 검을 든 어린 기사. 맹세가 갑옷보다 단단하다.",
+  "관뚜껑을 여는 데 익숙한 손. 산 자의 주머니도 잘 연다.",
+  "주인을 잃고 밤을 떠도는 사냥개. 이제 스스로 사냥한다.",
+  "적의 피로 검을 벼린다. 피가 많을수록 칼이 무서워진다.",
+  "은십자를 든 수도사. 악마의 이름을 외우고 다닌다.",
+  "그림자에 녹아드는 사냥꾼. 어디서 칼이 올지 알 수 없다.",
+  "소리도 흔적도 없다. 뒤돌아보면 목덜미만 남는다.",
+  "뼈를 깨워 부리는 견습. 아직 뼈가 말을 듣지 않는다.",
+  "금지된 계약을 맺었다. 대가는 아직 청구되지 않았다.",
+  "빛의 맹세를 지키는 성기사. 방패가 곧 성벽이다.",
+  "달이 차면 이성이 흐려진다. 그 순간만큼은 무적이다.",
+  "갑옷에 갇힌 영혼. 벗으려 할수록 더 단단해진다.",
+  "바늘과 번개로 이어 붙인 몸. 이음새마다 힘이 넘친다.",
+  "성의 주인. 초대받지 않은 손님은 다시 나오지 못한다.",
+  "붉은 드레스와 붉은 잔. 잔이 비는 일은 없다.",
+  "사신의 이름으로 명부를 정리한다. 순서는 이미 정해져 있다.",
+  "성찬 대신 피를 나눠준다. 신도들은 줄을 선다.",
+  "죽은 왕의 마지막 기사. 왕이 사라져도 자리를 지킨다.",
+  "영원을 산 대가로 태양을 잃었다. 대신 밤을 얻었다.",
+  "달빛 아래 춤을 추면 목이 떨어진다. 관객은 없다.",
+  "심연의 목소리를 들었다. 그 뒤로 침묵을 지킨다.",
+  "손끝에서 번개가 태어난다. 폭풍이 그의 이름을 부른다.",
+  "뼈로 벼린 칼은 부러지지 않는다. 불 없이 벼린다.",
+  "웃음소리가 끝나면 시체만 남는다. 다음 공연은 너의 차례.",
+  "그림자가 곧 그의 영토. 해가 지면 영토가 넓어진다.",
+  "왕관은 녹슬었지만 위엄은 남았다. 무릎 꿇은 군대가 아직 있다.",
+  "숨결이 닿는 곳마다 얼음이 선다. 그녀의 성은 봄을 모른다.",
+  "이단을 태우는 불은 결국 그도 태운다. 그래도 멈추지 않는다.",
+  "독이 섞인 인사를 건넨다. 악수한 손부터 검게 물든다.",
+  "죽은 군단을 이끈다. 북소리는 관뚜껑 두드리는 소리.",
+  "성배에 담긴 것은 피뿐. 마시는 자마다 강해진다.",
+  "붉은 달이 뜨면 의식을 시작한다. 제물은 달이 고른다.",
+  "망치 한 번에 성벽이 무너진다. 두 번이면 마을이 사라진다.",
+  "심연의 왕좌에 앉았다. 앉은 자리에서 다시 일어나지 못한다.",
+  "뼈로 된 왕관, 뼈로 된 군대. 살점은 사치다.",
+  "꿈속에서 죽으면 깨어나지 못한다. 그녀의 꿈은 넓다.",
+  "별 하나가 그의 배 속에서 꺼졌다. 밤하늘에 구멍이 남았다.",
+  "황혼과 함께 도착한다. 새벽 전에 일을 끝낸다.",
+  "시간이 멈춘 탑을 지킨다. 누구도 안으로 들이지 않는다.",
+  "태운 것들의 재로 왕좌를 쌓았다. 재는 아직 따뜻하다.",
+  "성흔이 뒤틀려 날개가 되었다. 기도는 이제 포효다.",
+  "핏빛 왕관의 주인. 신하들은 모두 그녀의 피를 나눠 받았다.",
+  "나팔이 울리면 밤이 끝난다. 끝난 밤은 돌아오지 않는다.",
+  "공허에서 태어나 공허를 쫓는다. 남는 것은 아무것도 없다.",
+  "밤 자체가 그의 이름이다. 어둠은 그를 부르는 소리다.",
+  "모든 흡혈귀의 첫 조상. 자식들의 피가 그를 깨운다.",
+  "달이 가려질 때만 모습을 드러낸다. 그 순간 태양도 숨는다.",
+  "시간을 세는 자. 그에게 끝이라는 말은 없다.",
+  "별자리가 그의 이름을 그린다. 밤하늘 전체가 지도다.",
+  "쳐다본 자는 심연에 삼켜진다. 눈을 감아도 보인다.",
+  "네 번째 말이 달린다. 발굽 소리에 뒤따르는 것은 죽음뿐.",
+  "이름을 잃은 신. 신도들의 이름을 모아 되찾으려 한다.",
+  "태양을 삼킨 어둠의 형상. 그 아래서는 그림자가 없다.",
+  "별을 물어뜯는 짐승. 은하가 그의 사냥터다.",
+  "소리조차 그 앞에서 멈춘다. 침묵이 그의 무기다.",
+  "아무도 기억하지 못하는 왕. 왕좌만이 그를 기억한다.",
+  "낮이 오지 않는 영지의 주인. 해는 그를 피해 돌아간다.",
+  "제단에 바쳐진 피가 그를 깨웠다. 다시 잠들기 전에 모두 마신다.",
+  "닿는 것마다 무너진다. 그가 지나간 자리엔 폐허만 남는다.",
+  "천 년을 버틴 마법의 정점. 주문 하나에 왕국이 바뀐다.",
+  "달빛이 남긴 그림자. 밝은 밤에만 실체가 생긴다.",
+  "배고픔이 유일한 신념이다. 먹어도 먹어도 배가 고프다.",
+  "서약을 어긴 자들의 이름이 새겨진 검. 이름마다 피가 한 방울씩.",
+  "그가 지휘하면 모두가 눕는다. 악단은 해골이다.",
+  "이마의 성흔이 어둠으로 물들었다. 빛은 이제 그의 적이다.",
+  "왕관을 쓴 자는 심연이 된다. 벗으면 재가 된다.",
+  "꺼지지 않는 불꽃이 그를 계속 태운다. 타면서도 산다.",
+  "해가 지지 않는 밤의 지배자. 시간은 그를 속이지 못한다.",
+  "예언의 잉크는 피였다. 그의 이름이 책의 마지막 장에 있다.",
+  "밤이 끝나는 날 그의 그림자가 가장 길다. 그날이 오늘일지도.",
+  "마지막까지 남은 사냥꾼. 사냥감이 그를 두려워한다.",
+  "붉은 달 아래 모든 피가 그의 것이다. 달이 그에게 빚졌다.",
+  "어둠은 그를 위해 존재한다. 빛은 그를 위해 꺼졌다.",
+  "끝을 보았다. 그 뒤로 두 번 다시 눈을 감지 않는다.",
+  "왕좌에 앉으려면 피가 필요하다. 그는 이미 충분히 흘렸다.",
+  "구름 위에서 심판을 내린다. 항소는 없다.",
+  "모든 서약을 지킨다. 어긴 서약은 그의 검으로 갚는다.",
+  "시간의 바다를 건너왔다. 닻을 내리는 곳마다 종말이 있다.",
+  "붉은 달이 그의 왕관이다. 달이 기울면 왕국도 기운다.",
+  "그림자의 끝이 없다. 끝을 찾는 자는 길을 잃는다.",
+  "종이 울리면 모두가 무릎 꿇는다. 그는 종을 치지 않는다.",
+  "별을 낳고 별을 먹인다. 밤하늘은 그녀의 자궁이다.",
+  "모든 끝을 기록한다. 그의 책에는 아직 빈 페이지가 하나 있다.",
+  "빛보다 먼저 있었다. 빛이 꺼지면 다시 그것이 된다.",
+  "피로 세운 제국의 마지막 군주. 그의 왕좌는 아직 식지 않았다."
+];
+
+var CH_FORM = [
+  0,0,2,0,0, 1,1,0,0,2, 0,0,1,8,0, 2,1,3,0,2,
+  1,1,5,5,2, 3,2,8,6,6, 7,1,7,6,0, 1,5,8,0,1,
+  2,6,5,3,2, 2,1,8,7,7, 5,9,7,6,8, 9,6,9,1,6,
+  6,7,7,9,7, 2,9,7,3,6, 8,1,6,5,4, 3,2,5,9,7,
+  7,5,9,5,7, 0,6,1,4,6, 9,2,4,6,1, 5,9,5,1,6
+];
+
+var CH_PALI = [
+  0, 16, 10, 4, 9, 2, 3, 10, 18, 11,
+  1, 11, 4, 9, 14, 5, 16, 12, 13, 12,
+  12, 13, 4, 8, 4, 10, 13, 14, 8, 13,
+  12, 1, 2, 1, 15, 19, 17, 2, 17, 11,
+  6, 6, 7, 4, 17, 14, 0, 17, 19, 1,
+  15, 19, 18, 11, 7, 2, 12, 5, 18, 3,
+  0, 8, 11, 13, 17, 7, 16, 7, 19, 2,
+  11, 10, 4, 6, 8, 6, 15, 13, 12, 13,
+  16, 5, 6, 12, 3, 12, 5, 17, 0, 14,
+  4, 9, 17, 15, 14, 2, 15, 11, 15, 7
+];
+
+var CH_COST = [
+  0,20,30,40,50, 60,80,100,120,150, 180,220,260,300,350, 400,460,520,600,700,
+  800,900,1000,1150,1300, 1500,1700,1900,2200,2500, 2800,3200,3600,4000,4500, 5000,5500,6000,6800,7500,
+  8200,9000,9800,10600,11500, 12500,13500,14500,16000,17500, 19000,20500,22000,23500,25000, 26500,28000,29500,31000,32500,
+  34000,34500,35000,35500,36000, 37000,37500,38000,38500,39000, 39500,40000,40500,41000,41500, 42000,42500,43000,43500,43700,
+  44000,44300,44600,44900,45200, 45500,45800,46100,46400,46700, 47000,47300,47600,47900,48200, 48500,48800,49200,49600,50000
+];
+
+var CH_BKIND = {hp:"최대 체력", dmg:"모든 피해", spd:"이동 속도", mag:"자석 범위", cd:"무기 쿨타임", regen:"초당 회복", coin:"피의 코인"};
+function chBonusOf(i){
+  if (i <= 0) return {};
+  var t = i / 99;
+  var prim = 2 + Math.round(29 * t);
+  var sec = 1 + Math.round(14 * t);
+  var kinds = ["hp","dmg","spd","mag","cd","regen","coin"];
+  var ka = kinds[i % 7];
+  var kb = kinds[(i * 3 + 2) % 7];
+  if (ka === kb) kb = kinds[(i + 1) % 7];
+  var o = {};
+  o[ka] = (ka === "regen") ? Math.round(prim * 0.026 * 10) / 10 : prim;
+  if (i >= 8) o[kb] = (kb === "regen") ? Math.round(sec * 0.026 * 10) / 10 : sec;
+  return o;
+}
+function chBonusText(b){
+  var out = [], k;
+  for (k in b){
+    if (k === "cd") out.push("무기 쿨타임 -" + b[k] + "%");
+    else if (k === "regen") out.push("초당 회복 +" + b[k] + "/s");
+    else out.push(CH_BKIND[k] + " +" + b[k] + "%");
+  }
+  return out;
+}
+
+var CHARS = [];
+(function(){
+  for (var ci=0; ci<100; ci++){
+    CHARS.push({
+      id: "c" + (ci+1), idx: ci,
+      name: CH_NAMES[ci], cost: CH_COST[ci],
+      form: CH_FORM[ci], pal: CH_PAL[CH_PALI[ci]],
+      desc: CH_DESC[ci], b: chBonusOf(ci)
+    });
+  }
+})();
+
+/* ============================================================
+   캐릭터 100종 — 도트 모델링 (12 × 18 격자)
+   ============================================================ */
+function charRects(ch){
+  var P = ch.pal, f = ch.form, out = [];
+  function A(x, y, w, h, c){ out.push([x, y, w, h, c]); }
+  var s = P.s, h = P.h, c = P.c, c2 = P.c2, t = P.t, e = P.e;
+  var dark = "#0a0610", bone = "#e8e2d0", steel = "#cfc6b2";
+
+  if (f === 1){                              /* 두건 · 수도사 */
+    A(3,1,6,7,c2); A(3,1,6,1,dark);
+    A(4,3,4,4,dark);
+    A(4,4,1,1,e); A(7,4,1,1,e);
+    A(2,8,8,3,c2);
+    A(3,10,6,6,c); A(2,15,8,2,c2);
+    A(2,9,1,6,c2); A(9,9,1,6,c2);
+    A(3,12,6,1,t);
+  } else if (f === 2){                       /* 기사 · 투구 */
+    A(5,0,2,2,t); A(4,1,4,1,t);
+    A(4,2,4,4,c); A(4,5,4,1,c2); A(4,5,1,1,e); A(7,5,1,1,e);
+    A(3,6,6,2,c2);
+    A(2,8,2,2,c); A(8,8,2,2,c);
+    A(3,9,6,6,c2); A(5,10,2,2,t);
+    A(2,10,1,5,c); A(9,10,1,5,c);
+    A(3,15,2,3,c2); A(7,15,2,3,c2);
+  } else if (f === 3){                       /* 수인 · 야수 */
+    A(3,1,2,2,c); A(7,1,2,2,c);
+    A(3,2,1,1,t); A(8,2,1,1,t);
+    A(3,3,6,4,c);
+    A(4,4,1,1,e); A(7,4,1,1,e);
+    A(4,6,4,2,c2); A(5,6,1,1,dark);
+    A(4,7,1,1,bone); A(7,7,1,1,bone);
+    A(3,9,6,6,c2); A(4,10,4,3,c);
+    A(2,10,1,5,c); A(9,10,1,5,c);
+    A(2,14,1,1,bone); A(9,14,1,1,bone);
+    A(3,15,2,3,c2); A(7,15,2,3,c2);
+    A(9,11,2,1,c);
+  } else if (f === 4){                       /* 유령 */
+    A(3,1,6,6,c2); A(4,2,4,4,dark);
+    A(4,4,1,1,e); A(7,4,1,1,e);
+    A(3,7,6,7,c); A(2,7,1,4,c); A(9,7,1,4,c);
+    A(5,9,2,1,t);
+    A(2,13,2,1,c); A(6,13,2,1,c);
+    A(4,14,2,1,c); A(8,14,2,1,c);
+  } else if (f === 5){                       /* 마법사 */
+    A(5,0,1,1,t); A(5,0,2,1,h);
+    A(4,1,4,1,h); A(3,2,6,1,h); A(2,3,8,1,h);
+    A(4,4,4,3,s);
+    A(4,5,1,1,e); A(7,5,1,1,e);
+    A(4,7,4,1,h);
+    A(2,8,8,8,c); A(3,9,6,5,c2); A(2,12,8,1,t);
+    A(1,9,1,6,c); A(10,9,1,6,c);
+    A(10,2,1,13,"#6b4a2f"); A(10,1,1,1,e);
+  } else if (f === 6){                       /* 귀족 · 왕관 */
+    A(3,0,1,2,t); A(5,0,1,2,t); A(7,0,1,2,t);
+    A(3,2,6,1,t);
+    A(4,3,4,4,s); A(3,3,1,4,h); A(8,3,1,4,h);
+    A(4,5,1,1,e); A(7,5,1,1,e);
+    A(3,7,2,2,c2); A(7,7,2,2,c2);
+    A(1,8,10,3,c2);
+    A(4,8,4,8,c); A(5,9,2,6,t);
+    A(3,9,1,5,c); A(8,9,1,5,c);
+    A(4,16,2,2,c2); A(6,16,2,2,c2);
+  } else if (f === 7){                       /* 해골 · 사신 */
+    A(3,1,6,7,c2); A(3,1,6,1,dark);
+    A(4,2,4,5,bone);
+    A(4,3,2,2,dark); A(7,3,2,2,dark);
+    A(4,3,1,1,e); A(7,3,1,1,e);
+    A(5,5,1,1,dark);
+    A(4,6,4,1,steel);
+    A(2,8,8,7,c2); A(1,9,1,6,c2); A(10,9,1,6,c2);
+    A(5,10,2,2,t);
+    A(10,1,1,15,"#4a3a2a"); A(7,0,4,1,"#c8d0d8");
+  } else if (f === 8){                       /* 골렘 · 프랑켄 */
+    A(3,1,6,1,h);
+    A(3,2,6,4,c); A(5,2,1,4,t);
+    A(4,3,1,1,e); A(7,3,1,1,e);
+    A(2,6,8,9,c2); A(3,7,6,5,c);
+    A(2,7,1,1,t); A(9,7,1,1,t);
+    A(0,7,2,8,c); A(10,7,2,8,c);
+    A(2,15,3,3,c2); A(7,15,3,3,c2);
+  } else {                                   /* 인간형 · 날개 */
+    if (f === 9){
+      A(0,5,2,7,c2); A(10,5,2,7,c2);
+      A(0,4,1,2,c2); A(11,4,1,2,c2);
+      A(4,0,4,1,t);
+    }
+    A(2,8,8,7,c2);
+    A(3,9,6,6,c); A(3,9,1,6,c2); A(3,9,6,1,t); A(3,12,6,1,t);
+    A(2,9,1,6,c2); A(9,9,1,6,c2);
+    A(2,14,1,1,s); A(9,14,1,1,s);
+    A(4,3,4,4,s); A(4,2,4,1,h); A(3,3,1,4,h); A(8,3,1,4,h);
+    A(4,5,1,1,e); A(7,5,1,1,e);
+    A(3,15,2,3,c2); A(7,15,2,3,c2);
+  }
+  return out;
+}
+
+/* 실루엣을 1px 어둡게 둘러 도트 캐릭터가 배경에서 떠 보이게 한다 */
+var chSprCache = {};
+function charSprite(ch){
+  if (!ch) return null;
+  if (chSprCache[ch.id]) return chSprCache[ch.id];
+  var base = document.createElement("canvas"); base.width = 12; base.height = 18;
+  var g = base.getContext("2d");
+  var rs = charRects(ch);
+  for (var k=0; k<rs.length; k++){
+    var r = rs[k];
+    g.fillStyle = r[4];
+    g.fillRect(r[0], r[1], r[2], r[3]);
+  }
+  var sil = document.createElement("canvas"); sil.width = 12; sil.height = 18;
+  var sg = sil.getContext("2d");
+  sg.drawImage(base, 0, 0);
+  sg.globalCompositeOperation = "source-in";
+  sg.fillStyle = "#05030a";
+  sg.fillRect(0, 0, 12, 18);
+  var out = document.createElement("canvas"); out.width = 14; out.height = 21;
+  var og = out.getContext("2d");
+  og.drawImage(sil, 0, 2); og.drawImage(sil, 2, 2);
+  og.drawImage(sil, 1, 1); og.drawImage(sil, 1, 3);
+  og.drawImage(base, 1, 2);
+  chSprCache[ch.id] = out;
+  return out;
+}
+
+function charPaint(cvs, ch, t, scale){
+  if (!cvs || !ch) return;
+  var g = cvs.getContext("2d");
+  var s = scale || 4;
+  g.clearRect(0, 0, cvs.width, cvs.height);
+  g.imageSmoothingEnabled = false;
+  if (ch.cost >= 3000){
+    g.globalAlpha = 0.15;
+    g.fillStyle = ch.pal.e;
+    g.beginPath();
+    g.arc(cvs.width/2, cvs.height*0.56, cvs.width*0.40, 0, Math.PI*2);
+    g.fill();
+    g.globalAlpha = 1;
+  }
+  var spr = charSprite(ch);
+  var bob = (t != null && Math.sin(t * 2.1) > 0.35) ? s : 0;
+  g.drawImage(spr, 0, 0, 14, 21, 0, -bob, 14*s, 21*s);
+}
+
+/* ============================================================
+   캐릭터 — 해금 · 선택 저장
+   ============================================================ */
+var CH_UNLOCK_KEY = "va_unlocked_chars", CH_CUR_KEY = "va_cur_char";
+var chUnlocked = {c1:true};
+var curChar = 0;
+var chFilter = "all";
+var chDetailOn = false, chDetailIdx = 0, chAnimId = 0;
+var chTierNames = ["일반","숙련","전문","전설","신화"];
+
+function chTier(i){ return Math.min(4, Math.floor(i / 20)); }
+function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function chOwned(ch){ return ch.cost === 0 || !!chUnlocked[ch.id]; }
+function chCount(){
+  var n = 0;
+  for (var i=0; i<CHARS.length; i++) if (chOwned(CHARS[i])) n++;
+  return n;
+}
+function loadChars(){
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(CH_UNLOCK_KEY) || "null"); } catch(e){ saved = null; }
+  chUnlocked = {c1:true};
+  if (saved && saved.length){
+    for (var i=0; i<saved.length; i++) if (saved[i]) chUnlocked[saved[i]] = true;
+  }
+  var cur = 0;
+  try { cur = parseInt(localStorage.getItem(CH_CUR_KEY), 10) || 0; } catch(e){ cur = 0; }
+  if (!(cur >= 0 && cur < CHARS.length)) cur = 0;
+  curChar = chOwned(CHARS[cur]) ? cur : 0;
+}
+function saveChars(){
+  var arr = [], k;
+  for (k in chUnlocked) if (chUnlocked[k]) arr.push(k);
+  try { localStorage.setItem(CH_UNLOCK_KEY, JSON.stringify(arr)); } catch(e){}
+  try { localStorage.setItem(CH_CUR_KEY, String(curChar)); } catch(e){}
+}
+function charBonus(){
+  var ch = CHARS[curChar];
+  return (ch && ch.b) ? ch.b : {};
+}
+
+/* ---------- 캐릭터 화면 ---------- */
+function chCurLineText(){
+  var ch = CHARS[curChar];
+  return "현재 · " + ch.name + "   |   보유 " + chCount() + " / 100";
+}
+function renderChars(){
+  var host = $("chGrid");
+  if (!host) return;
+  var html = "";
+  for (var i=0; i<CHARS.length; i++){
+    if (chFilter !== "all" && chTier(i) !== Number(chFilter)) continue;
+    var ch = CHARS[i];
+    var owned = chOwned(ch);
+    var cls = "chCell" + (owned ? " own" : " locked") + (i === curChar ? " cur" : "");
+    var tag = (i === curChar) ? "✔ 선택됨" : owned ? "보유" : "🔒 " + fmtN(ch.cost);
+    html += '<button class="' + cls + '" data-i="' + i + '">' +
+              '<canvas width="56" height="84" data-ch="' + i + '"></canvas>' +
+              '<span class="chCellN">' + ch.name + '</span>' +
+              '<span class="chCellP">' + tag + '</span>' +
+            '</button>';
+  }
+  host.innerHTML = html;
+  var cvs = host.querySelectorAll("canvas[data-ch]");
+  for (var k=0; k<cvs.length; k++){
+    charPaint(cvs[k], CHARS[parseInt(cvs[k].getAttribute("data-ch"), 10)], null, 4);
+  }
+  if ($("chCoin")) $("chCoin").textContent = String(perm.coin);
+  if ($("chCurLine")) $("chCurLine").textContent = chCurLineText();
+}
+function setChFilter(f){
+  chFilter = f;
+  var chips = $("chFilters").querySelectorAll(".chChip");
+  for (var i=0; i<chips.length; i++) chips[i].className = "chChip" + (chips[i].getAttribute("data-f") === String(f) ? " on" : "");
+  renderChars();
+  if ($("chScroll")) $("chScroll").scrollTop = 0;
+}
+function openChars(){
+  renderChars();
+  closeCharDetail();
+  showScreen("scrChar");
+}
+function closeChars(){
+  chDetailOn = false;
+  if (chAnimId) cancelAnimationFrame(chAnimId);
+  chAnimId = 0;
+  G.mode = "title";
+  showScreen("scrTitle");
+}
+function openCharDetail(i){
+  var ch = CHARS[i];
+  if (!ch) return;
+  chDetailIdx = i;
+  chDetailOn = true;
+  $("chDetail").hidden = false;
+  $("chDName").textContent = ch.name;
+  $("chDSub").textContent = chOwned(ch)
+    ? (i === curChar ? "현재 선택된 캐릭터 · " + chTierNames[chTier(i)] : "보유 중 · " + chTierNames[chTier(i)])
+    : (chTierNames[chTier(i)] + " 등급 · 해금 🩸 " + fmtN(ch.cost));
+  var bs = chBonusText(ch.b), bh = "";
+  if (!bs.length) bh = '<span class="chB">고유 능력 없음</span>';
+  else for (var k=0; k<bs.length; k++) bh += '<span class="chB">' + bs[k] + '</span>';
+  $("chDBonus").innerHTML = bh;
+  $("chDDesc").textContent = ch.desc;
+  var btn = $("chAct");
+  if (i === curChar){ btn.disabled = true; btn.textContent = "✔ 선택됨"; }
+  else if (chOwned(ch)){ btn.disabled = false; btn.textContent = "이 캐릭터로 선택"; }
+  else if (perm.coin < ch.cost){
+    btn.disabled = true;
+    btn.textContent = "🩸 " + fmtN(ch.cost - perm.coin) + "개 부족";
+  } else {
+    btn.disabled = false;
+    btn.textContent = "해금하기 (🩸 " + fmtN(ch.cost) + ")";
+  }
+  if (chAnimId) cancelAnimationFrame(chAnimId);
+  var big = $("chBig"), t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  function step(now){
+    if (!chDetailOn) return;
+    charPaint(big, ch, (now - t0) / 1000, 8);
+    chAnimId = requestAnimationFrame(step);
+  }
+  chAnimId = requestAnimationFrame(step);
+}
+function closeCharDetail(){
+  chDetailOn = false;
+  if (chAnimId) cancelAnimationFrame(chAnimId);
+  chAnimId = 0;
+  if ($("chDetail")) $("chDetail").hidden = true;
+}
+function chAct(){
+  var ch = CHARS[chDetailIdx];
+  if (!ch || chDetailIdx === curChar) return;
+  if (!chOwned(ch)){
+    if (perm.coin < ch.cost){
+      toast("🩸 피의 코인이 모자라요 (" + fmtN(perm.coin) + " / " + fmtN(ch.cost) + ")", 1800);
+      return;
+    }
+    perm.coin -= ch.cost;
+    savePerm("coin");
+    chUnlocked[ch.id] = true;
+    try { sfx("chest"); } catch(e){}
+    toast("🩸 " + ch.name + " 해금!" + (ch.cost ? " (−" + fmtN(ch.cost) + ")" : ""), 1600);
+  } else {
+    try { sfx("level"); } catch(e){}
+    toast("👤 " + ch.name + " 선택!", 1300);
+  }
+  curChar = chDetailIdx;
+  saveChars();
+  renderCoin();
+  renderChars();
+  openCharDetail(chDetailIdx);
+  renderAch();
+}
+
+/* ============================================================
+   업적
+   ============================================================ */
+var STATS_KEY = "va_stats";
+var STATS_DEF = {runs:0, kills:0, bestTime:0, bestLevel:1, bosses:0, elites:0,
+                 skills:0, coins:0, upgrades:0, evos:0, weapons:0, noHit:0,
+                 mail:0, coinsRun:0};
+var stats = {};
+(function(){ for (var k in STATS_DEF) stats[k] = STATS_DEF[k]; })();
+var statsDirty = false, statsFlushT = 0;
+function loadStats(){
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(STATS_KEY) || "null"); } catch(e){ o = null; }
+  if (o) for (var k in STATS_DEF) if (typeof o[k] === "number" && isFinite(o[k])) stats[k] = o[k];
+}
+function statsMark(){ statsDirty = true; }
+function statsFlush(){
+  if (!statsDirty) return;
+  statsDirty = false;
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch(e){}
+}
+
+var ACH = [
+  {id:"a01", icon:"👟", name:"첫 걸음",       desc:"적 10마리 처치",                key:"kills",   goal:10,    rew:20},
+  {id:"a02", icon:"🗡️", name:"피의 학살자",   desc:"적 500마리 처치",               key:"kills",   goal:500,   rew:50},
+  {id:"a03", icon:"💀", name:"학살의 왕",     desc:"적 2,000마리 처치",             key:"kills",   goal:2000,  rew:120},
+  {id:"a04", icon:"🕯️", name:"불굴의 생존자", desc:"한 판에서 3분 생존",            key:"time",    goal:180,   rew:50},
+  {id:"a05", icon:"🌑", name:"밤의 지배자",   desc:"한 판에서 10분 생존",           key:"time",    goal:600,   rew:200},
+  {id:"a06", icon:"🧛", name:"뱀파이어 헌터", desc:"보스 1마리 처치",               key:"bosses",  goal:1,     rew:60},
+  {id:"a07", icon:"🩸", name:"보스 사냥꾼",   desc:"보스 5마리 처치",               key:"bosses",  goal:5,     rew:150},
+  {id:"a08", icon:"🪙", name:"부의 축적",     desc:"피의 코인 누적 500개 획득",     key:"coins",   goal:500,   rew:40},
+  {id:"a09", icon:"💰", name:"피의 대부호",   desc:"피의 코인 누적 5,000개 획득",   key:"coins",   goal:5000,  rew:200},
+  {id:"a10", icon:"👥", name:"다양한 영혼",   desc:"캐릭터 5명 해금",               key:"chars",   goal:5,     rew:50},
+  {id:"a11", icon:"🎭", name:"영혼 수집가",   desc:"캐릭터 20명 해금",              key:"chars",   goal:20,    rew:150},
+  {id:"a12", icon:"👑", name:"백의 군주",     desc:"캐릭터 50명 해금",              key:"chars",   goal:50,    rew:400},
+  {id:"a13", icon:"⚡", name:"필살기 마스터", desc:"필살기 10회 발동",              key:"skills",  goal:10,    rew:40},
+  {id:"a14", icon:"🌠", name:"필살기 광신도", desc:"필살기 100회 발동",             key:"skills",  goal:100,   rew:120},
+  {id:"a15", icon:"⚔️", name:"첫 강화",       desc:"능력치 강화 1회",               key:"upgrades",goal:1,     rew:20},
+  {id:"a16", icon:"🔨", name:"강화의 달인",   desc:"능력치 강화 10회",              key:"upgrades",goal:10,    rew:60},
+  {id:"a17", icon:"🏅", name:"만렙의 길",     desc:"한 판에서 레벨 10 달성",        key:"level",   goal:10,    rew:30},
+  {id:"a18", icon:"🌟", name:"초월자",        desc:"한 판에서 레벨 25 달성",        key:"level",   goal:25,    rew:100},
+  {id:"a19", icon:"⚡", name:"무기 진화",     desc:"무기 진화 1회",                 key:"evos",    goal:1,     rew:50},
+  {id:"a20", icon:"🎒", name:"수집가",        desc:"한 판에서 무기 6종 보유",       key:"weapons", goal:6,     rew:40},
+  {id:"a21", icon:"🛡️", name:"정예 사냥",     desc:"정예 몬스터 10마리 처치",       key:"elites",  goal:10,    rew:60},
+  {id:"a22", icon:"🧱", name:"무결점",        desc:"피해 없이 2분 생존",            key:"noHit",   goal:120,   rew:80},
+  {id:"a23", icon:"✉️", name:"첫 수령",       desc:"우편함에서 선물 받기",          key:"mail",    goal:1,     rew:20},
+  {id:"a24", icon:"🔁", name:"밤샘 헌터",     desc:"총 10판 플레이",                key:"runs",    goal:10,    rew:30},
+  {id:"a25", icon:"💎", name:"피의 잔치",     desc:"한 판에서 코인 100개 획득",     key:"coinsRun",goal:100,   rew:80},
+  {id:"a26", icon:"🏆", name:"밤의 정점",     desc:"업적 10개 달성",                key:"achs",    goal:10,    rew:300}
+];
+var ACH_KEY = "va_achievements";
+var achGot = {};
+try { achGot = JSON.parse(localStorage.getItem(ACH_KEY) || "{}") || {}; } catch(e){ achGot = {}; }
+function achSave(){ try { localStorage.setItem(ACH_KEY, JSON.stringify(achGot)); } catch(e){} }
+function achCount(){ var n = 0; for (var k in achGot) if (achGot[k]) n++; return n; }
+function achCur(key){
+  if (key === "achs") return achCount();
+  if (key === "chars") return chCount();
+  if (key === "time") return Math.floor(stats.bestTime || 0);
+  if (key === "level") return Math.floor(stats.bestLevel || 0);
+  if (key === "noHit") return Math.floor(stats.noHit || 0);
+  if (key === "mail") return stats.mail ? 1 : 0;
+  return Math.floor(stats[key] || 0);
+}
+function achGet(id){
+  for (var i=0; i<ACH.length; i++) if (ACH[i].id === id) return ACH[i];
+  return null;
+}
+function achReady(a){ return !!(a && achCur(a.key) >= a.goal); }
+function achClaim(id){
+  var a = achGet(id);
+  if (!a || achGot[id] || !achReady(a)) return;
+  achGot[id] = 1;
+  achSave();
+  perm.coin += a.rew;
+  savePerm("coin");
+  stats.coins += a.rew;
+  statsMark(); statsFlush();
+  try { sfx("chest"); } catch(e){}
+  renderCoin();
+  renderAch();
+  renderChars();
+  toast("🏆 " + a.name + " 달성! 🩸 +" + a.rew, 1800);
+}
+function renderAch(){
+  var host = $("achList");
+  if (!host) return;
+  var html = "", done = 0;
+  for (var i=0; i<ACH.length; i++){
+    var a = ACH[i], raw = achCur(a.key), cur = Math.min(raw, a.goal), ok = raw >= a.goal, got = !!achGot[a.id];
+    if (ok) done++;
+    var pct = Math.max(0, Math.min(100, Math.round(cur / a.goal * 100)));
+    html += '<div class="achRow' + (ok ? " done" : "") + (got ? " got" : "") + '">' +
+              '<div class="achIco">' + a.icon + '</div>' +
+              '<div class="achBody">' +
+                '<div class="achName">' + a.name + '<span>🩸 ' + a.rew + '</span></div>' +
+                '<div class="achDesc">' + a.desc + '</div>' +
+                '<div class="achBar"><i style="width:' + pct + '%"></i></div>' +
+                '<div class="achProg">' + fmtN(cur) + ' / ' + fmtN(a.goal) + '</div>' +
+              '</div>' +
+              '<button class="achBtn" data-ach="' + a.id + '"' + (ok && !got ? "" : " disabled") + '>' +
+                (got ? "수령완료" : ok ? "🩸 받기" : "진행중") +
+              '</button>' +
+            '</div>';
+  }
+  host.innerHTML = html;
+  var tally = $("achTally");
+  if (tally) tally.textContent = "달성 " + done + " / " + ACH.length + " · 수령 " + achCount();
+}
+function setUpTab(which){
+  var st = which !== "ach";
+  if ($("upTabStat")) $("upTabStat").className = "upTab" + (st ? " on" : "");
+  if ($("upTabAch")) $("upTabAch").className = "upTab" + (st ? "" : " on");
+  if ($("upPaneStat")) $("upPaneStat").hidden = !st;
+  if ($("upPaneAch")) $("upPaneAch").hidden = st;
+  if (st) renderUpgrades(); else renderAch();
+}
+
+/* 스크롤 영역: 터치 드래그로도 확실히 움직이도록 직접 스크롤한다 */
+function enableDragScroll(el){
+  if (!el) return;
+  var sy = 0, st = 0, dragging = false, moved = false;
+  el.addEventListener("pointerdown", function(e){
+    dragging = true; moved = false; sy = e.clientY; st = el.scrollTop;
+  });
+  el.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var dy = e.clientY - sy;
+    if (Math.abs(dy) > 3) moved = true;
+    if (moved){ el.scrollTop = st - dy; e.preventDefault(); }
+  });
+  el.addEventListener("pointerup", function(){ dragging = false; });
+  el.addEventListener("pointercancel", function(){ dragging = false; });
+  el.addEventListener("click", function(e){
+    if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+}
+enableDragScroll($("chScroll"));
+enableDragScroll($("achList"));
 
 /* ============================================================
    glow sprites (미리 그려 두고 additive로 사용)
@@ -2567,6 +3389,11 @@ function resetGame(){
   skills.howl.lv = 1; skills.howl.cool = 0; skills.howl.max = 0.001;
   skills.eclipse.lv = 1; skills.eclipse.cool = 0; skills.eclipse.max = 0.001;
   skUI.coffin = ''; skUI.howl = ''; skUI.eclipse = '';
+  G.cdMul = ps.cdMul;
+  G.regen = ps.regen;
+  G.noHitT = 0;
+  stats.runs++;
+  statsMark();
   updateSkillUI(true);
   resetStick();
   hideScreens();
@@ -2584,7 +3411,7 @@ function clearFields(){
   lasers.length = 0;
 }
 function hideScreens(){
-  var ids = ['scrTitle','scrUp','scrLevel','scrPause','scrOver'];
+  var ids = ['scrTitle','scrUp','scrChar','scrLevel','scrPause','scrOver'];
   for (var i=0;i<ids.length;i++) $(ids[i]).hidden = true;
 }
 function showScreen(id){
@@ -2624,13 +3451,20 @@ function gameOver(){
   $('ovBestTime').textContent = fmtTime(best.time);
   $('ovBestKills').textContent = String(best.kills);
   $('ovBestLevel').textContent = 'Lv.' + best.level;
-  // 이번 판에서 얻은 피의 코인
-  var earned = Math.floor(G.kills/8) + Math.floor(G.t/20) + Math.max(0, G.level-1);
+  // 이번 판에서 얻은 피의 코인 (캐릭터의 코인 보너스 반영)
+  var psE = permStats();
+  var earned = Math.floor((Math.floor(G.kills/8) + Math.floor(G.t/20) + Math.max(0, G.level-1)) * (psE.coinMul || 1));
   if (earned > 0){
     perm.coin += earned;
     savePerm('coin');
+    stats.coins += earned;
     renderCoin();
   }
+  stats.coinsRun = Math.max(stats.coinsRun || 0, earned);
+  stats.bestTime = Math.max(stats.bestTime || 0, G.t);
+  stats.bestLevel = Math.max(stats.bestLevel || 1, G.level);
+  statsMark(); statsFlush();
+  renderAch();
   var ovc = $('ovCoin');
   if (ovc) ovc.textContent = '+' + earned;
   $('newBestBadge').hidden = isNew.length === 0;
@@ -2667,10 +3501,10 @@ function recalcStats(){
   var bt = passives.boots || 0, mg = passives.magnet || 0;
   var ps = permStats();
   G.dmgMul = ps.dmgMul * (1 + 0.12*pw);
-  G.cdMul = Math.max(0.45, 1 - 0.08*hs);
+  G.cdMul = Math.max(0.4, (1 - 0.08*hs) * (ps.cdMul || 1));
   G.moveMul = ps.moveMul * (1 + 0.08*bt);
   G.magnetMul = ps.magnetMul * (1 + 0.25*mg);
-  G.regen = 0.2 * (passives.heart || 0);
+  G.regen = 0.2 * (passives.heart || 0) + (ps.regen || 0);
 }
 function magnetR(){ return 150 * G.magnetMul; }
 
@@ -2905,7 +3739,7 @@ function showCards(){
 function applyChoice(c){
   if (c.kind === 'evo'){
     var w = getWeapon(c.id);
-    if (w){ w.evolved = true; toast('⚡ ' + EVO[c.id].name + ' 진화!'); sfx('evo'); }
+    if (w){ w.evolved = true; stats.evos++; toast('⚡ ' + EVO[c.id].name + ' 진화!'); sfx('evo'); }
   } else if (c.kind === 'wup'){
     var w2 = getWeapon(c.id); if (w2) w2.lv++;
   } else if (c.kind === 'wnew'){
@@ -2922,6 +3756,8 @@ function applyChoice(c){
     heal(G.maxHp*0.4);
   }
   if (c.kind === 'pup' && c.id === 'heart'){ G.maxHp += 12; G.hp += 12; }
+  if (weapons.length > (stats.weapons || 0)) stats.weapons = weapons.length;
+  statsMark();
   recalcStats();
   renderSlots();
   updateHUD(true);
@@ -3503,6 +4339,8 @@ function useSkill(id){
   if (!sk || !def) return false;
   if (sk.cool > 0.02) return false;
   if (TUT.step === 2) tutFinish();
+  stats.skills++;
+  statsMark();
   startCutin(id, sk.lv);                            // 암전 → 레이저 → 스킬명 → 복귀 뒤 castActive
   return true;
 }
@@ -4104,6 +4942,10 @@ function killEnemy(e){
   if (e.dead) return;
   e.dead = true;
   G.kills++;
+  stats.kills++;
+  if (e.type === 'boss') stats.bosses++;
+  else if (e.type === 'elite') stats.elites++;
+  statsMark();
   burst(e.x, e.y - e.r, e.type === 'boss' ? 26 : 6, e.type === 'boss' ? '#ff4d6d' : '#8a2436', e.type === 'boss' ? 160 : 80);
   dropLoot(e);
   if (e.type === 'boss'){
@@ -4136,6 +4978,7 @@ function hurtPlayer(dmg){
   if (G.mode !== 'playing') return;
   if (player.iframe > 0) return;
   player.iframe = 0.52;
+  G.noHitT = 0;
   G.hp -= dmg;
   G.hurtFlash = 1;
   shake(3.4, 0.2);
@@ -4956,6 +5799,12 @@ function update(dt){
 
   if (G.regen > 0 && G.hp < G.maxHp) G.hp = Math.min(G.maxHp, G.hp + G.regen*dt);
 
+  // 업적 기록: 피해 없이 버틴 시간 · 저장은 2초에 한 번
+  G.noHitT = (G.noHitT || 0) + dt;
+  if (G.noHitT > (stats.noHit || 0)){ stats.noHit = G.noHitT; statsMark(); }
+  statsFlushT += dt;
+  if (statsFlushT > 2){ statsFlushT = 0; statsFlush(); }
+
   // 카메라 (살짝 앞을 본다)
   var leadX = player.faceX * 10 * (player.moving ? 1 : 0.3);
   var leadY = player.faceY * 10 * (player.moving ? 1 : 0.3);
@@ -5360,43 +6209,20 @@ function drawPlayer(){
   var x = Math.round(player.x), y = Math.round(player.y);
   var blink = (player.iframe > 0 && Math.floor(player.iframe*24) % 2 === 0) ? 0.42 : 1;
   ctx.globalAlpha = blink;
-  var bob = player.moving ? Math.round(Math.sin(player.anim)*1) : 0;
-  var step = player.moving ? Math.sin(player.anim) : 0;
+  var bob = player.moving ? (Math.sin(player.anim*2) > 0.35 ? 1 : 0) : 0;
 
   drawShadow(x, y+1, 7, 3, 0.4);
 
-  // 망토
-  var cx = x - player.faceX*2;
-  R(cx-5, y-12+bob, 10, 9, '#1c1330');
-  R(cx-5, y-12+bob, 10, 2, '#2a1c46');
-
-  // 다리
-  R(x-4, y-4+step*0.5, 3, 4, '#241a33');
-  R(x+1, y-4-step*0.5, 3, 4, '#241a33');
-
-  // 몸통
-  R(x-5, y-12+bob, 10, 8, '#33224f');
-  R(x-5, y-12+bob, 10, 1, '#472f6b');
-  R(x-5, y-6+bob, 10, 1, '#8b2f4a');
-
-  // 팔
-  R(x-6, y-11+bob, 2, 5, '#2b1c44');
-  R(x+4, y-11+bob, 2, 5, '#2b1c44');
-
-  // 머리
-  R(x-3, y-18+bob, 6, 6, '#e8d6b6');
-  R(x-3, y-18+bob, 6, 1, '#f6e8cd');
-  // 모자
-  R(x-4, y-21+bob, 8, 3, '#191325');
-  R(x-6, y-18+bob, 12, 1, '#191325');
-  R(x-1, y-20+bob, 2, 1, '#8b2f4a');
-  // 눈
-  R(x-2, y-16+bob, 1, 1, '#ff4d6d');
-  R(x+1, y-16+bob, 1, 1, '#ff4d6d');
+  // 선택한 캐릭터(100종)의 도트 외형 — 상체만 숨쉬듯 1px 흔들고 발은 붙인다
+  var spr = charSprite(CHARS[curChar]);
+  if (spr){
+    ctx.drawImage(spr, 0, 0, 14, 18, x-7, y-19-bob, 14, 18);
+    ctx.drawImage(spr, 0, 18, 14, 3, x-7, y-1, 14, 3);
+  }
 
   // 무기(가까운 손에 든 사슬 끈적이)
   if (getWeapon('chain') && player.faceX < 0){
-    R(x-8, y-11+bob, 1, 6, '#ff3355');
+    R(x-8, y-11, 1, 6, '#ff3355');
   }
   ctx.globalAlpha = 1;
 }
@@ -6230,6 +7056,34 @@ $('upList').addEventListener('click', function(ev){
   ev.stopPropagation();
   buyUpgrade(b.getAttribute('data-id'));
 });
+$('btnChar').addEventListener('click', function(ev){
+  ev.stopPropagation();
+  initAudio();
+  openChars();
+});
+$('chClose').addEventListener('click', function(ev){ ev.stopPropagation(); closeChars(); });
+$('chDClose').addEventListener('click', function(ev){ ev.stopPropagation(); closeCharDetail(); });
+$('chAct').addEventListener('click', function(ev){ ev.stopPropagation(); chAct(); });
+$('chGrid').addEventListener('click', function(ev){
+  var b = ev.target.closest('.chCell');
+  if (!b) return;
+  ev.stopPropagation();
+  openCharDetail(parseInt(b.getAttribute('data-i'), 10));
+});
+$('chFilters').addEventListener('click', function(ev){
+  var c = ev.target.closest('.chChip');
+  if (!c) return;
+  ev.stopPropagation();
+  setChFilter(c.getAttribute('data-f'));
+});
+$('upTabStat').addEventListener('click', function(ev){ ev.stopPropagation(); setUpTab('stat'); });
+$('upTabAch').addEventListener('click', function(ev){ ev.stopPropagation(); setUpTab('ach'); });
+$('achList').addEventListener('click', function(ev){
+  var b = ev.target.closest('.achBtn');
+  if (!b) return;
+  ev.stopPropagation();
+  achClaim(b.getAttribute('data-ach'));
+});
 $('cards').addEventListener('click', function(ev){
   var btn = ev.target.closest('.card');
   if (!btn) return;
@@ -6254,7 +7108,7 @@ window.addEventListener('keydown', unlockAudio);
    업데이트 정보함 · 우편함
    ============================================================ */
 var MAIL_KEY = 'va_mail_gift';
-var GIFT_COIN = 100;
+var GIFT_COIN = 25;
 var giftClaimed = false;
 try { giftClaimed = localStorage.getItem(MAIL_KEY) === '1'; } catch(e){ giftClaimed = false; }
 var mailDetailOpen = false;
@@ -6325,8 +7179,12 @@ function claimGift(){
   try { localStorage.setItem(MAIL_KEY, '1'); } catch(e){}
   perm.coin += GIFT_COIN;
   savePerm('coin');
+  stats.coins += GIFT_COIN;
+  stats.mail = 1;
+  statsMark(); statsFlush();
   renderCoin();
   newsSync();
+  renderAch();
   try { sfx('chest'); } catch(e){}
   var rew = $('mbReward');
   if (rew){ rew.classList.remove('got'); void rew.offsetWidth; rew.classList.add('got'); }
@@ -6355,6 +7213,8 @@ document.addEventListener('keydown', function(ev){
    ============================================================ */
 resize();
 loadPerm();
+loadChars();
+loadStats();
 newsSync();
 loadBest();
 loadTut();
@@ -6382,6 +7242,11 @@ window.__vs = {
   choices: function(){ return currentChoices; },
   choose: chooseIndex,
   perm: perm, permStats: permStats, openUpgrades: openUpgrades, buy: buyUpgrade,
+  CHARS: CHARS, curChar: function(){ return curChar; }, chUnlocked: function(){ return chUnlocked; },
+  chOwned: function(i){ return chOwned(CHARS[i]); }, chCount: chCount, openChars: openChars,
+  charDetail: openCharDetail, chAct: chAct, chPaint: charPaint, charRects: charRects,
+  ACH: ACH, STATS: function(){ return stats; }, achGot: function(){ return achGot; },
+  renderAch: renderAch, achClaim: achClaim, renderChars: renderChars, closeChars: closeChars,
   renderUpgrades: renderUpgrades, loading: function(){ return ldOn; },
   skills: skills, useSkill: useSkill, castCoffin: castCoffin, castHowl: castHowl, castEclipse: castEclipse,
   cutin: CUTIN, cutinState: function(){ return {on:CUTIN.on, t:+CUTIN.t.toFixed(3), id:CUTIN.id, dur:CUTIN.dur}; },
