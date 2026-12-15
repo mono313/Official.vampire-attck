@@ -754,6 +754,14 @@
   #btnSnd:active{opacity:1;background:rgba(200,30,58,.35);}
   #btnSnd.off{color:#7a6b72;opacity:.55;}
 
+  /* ← 다른 게임 (mono313.github.io) — 타이틀 우상단, 소리 버튼과 같은 줄 */
+  #btnBack{position:absolute;right:calc(var(--pr) + 39px);top:calc(var(--pt) + 6px);z-index:4;
+    display:flex;align-items:center;gap:3px;height:24px;padding:0 7px;border-radius:2px;
+    font-family:Galmuri11,monospace;font-size:9.5px;letter-spacing:.4px;color:#e8cfd4;
+    background:rgba(10,3,12,.58);border:1px solid rgba(255,90,120,.34);
+    box-shadow:inset 0 0 10px rgba(150,4,28,.35);opacity:.86;white-space:nowrap;}
+  #btnBack:active{opacity:1;background:rgba(160,18,42,.5);border-color:#ff5c7a;}
+
   /* ---------- floating joystick (세로 화면 안에서 손가락 위치에 뜬다) ---------- */
   #joy{position:absolute;left:0;top:0;width:0;height:0;z-index:25;pointer-events:none;
     opacity:0;transition:opacity .12s;}
@@ -827,6 +835,7 @@
       </div>
     </div>
     <button id="btnSnd" aria-label="소리 켜기/끄기">🔊</button>
+    <button id="btnBack" aria-label="다른 게임 보기"><span aria-hidden="true">←</span><span>다른 게임</span></button>
     <button id="btnNews" aria-label="업데이트 정보함">
       <span class="nIco">📢</span><span>업데이트</span>
       <span class="newsBadge" id="newsBadge">1</span>
@@ -907,6 +916,7 @@
       <button class="ghostBtn" id="btnRestart">⟲ 다시 시작</button>
       <button class="ghostBtn" id="btnSndP">🔊 소리 켜짐</button>
       <button class="ghostBtn" id="btnQuit">🏠 처음으로</button>
+      <button class="ghostBtn" id="btnBackP">← 다른 게임</button>
     </div>
   </div>
 
@@ -7033,6 +7043,14 @@ $('btnAgain').addEventListener('click', startQuick);
 $('btnRestart').addEventListener('click', startQuick);
 $('btnHome').addEventListener('click', toTitle);
 $('btnQuit').addEventListener('click', toTitle);
+/* 다른 게임(mono313.github.io)으로 나가기 */
+var OTHER_GAMES_URL = 'https://mono313.github.io/';
+function goOtherGames(ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  try { location.href = OTHER_GAMES_URL; } catch(e){ location.assign(OTHER_GAMES_URL); }
+}
+$('btnBack').addEventListener('click', goOtherGames);
+$('btnBackP').addEventListener('click', goOtherGames);
 $('btnResume').addEventListener('click', resumeGame);
 $('btnPause').addEventListener('click', function(ev){
   ev.stopPropagation();
