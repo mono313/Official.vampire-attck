@@ -522,6 +522,9 @@
   .chDBonus{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 2px;}
   .chB{font-family:Galmuri11,monospace;font-size:10px;color:#ffe08a;
     background:rgba(232,182,76,.12);border:1px solid rgba(232,182,76,.4);padding:3px 6px;}
+  .chDRule{display:block;font-family:Galmuri11,monospace;font-size:10.5px;line-height:1.6;letter-spacing:.4px;
+    color:#9fb4ff;background:rgba(90,120,255,.13);border:1px solid rgba(130,155,255,.45);padding:5px 7px;margin:7px 0 0;}
+  .chDRule[hidden]{display:none;}
   .chDDesc{font-size:11.5px;line-height:1.7;color:#bda9b3;margin:8px 0 12px;}
   .chBtn{display:block;width:100%;padding:12px;border-radius:2px;
     font-family:Galmuri11,"Black Han Sans",sans-serif;font-size:14px;letter-spacing:1px;color:#fff6f0;
@@ -890,6 +893,7 @@
         <div class="chDSub" id="chDSub"></div>
         <canvas class="chDBig" id="chBig" width="112" height="168"></canvas>
         <div class="chDBonus" id="chDBonus"></div>
+        <div class="chDRule" id="chDRule" hidden>🦇 기본 몬스터(박쥐)만 처치 가능 · 다른 몬스터는 면역</div>
         <div class="chDDesc" id="chDDesc"></div>
         <button class="chBtn" id="chAct">선택하기</button>
         <button class="chBtn alt" id="chDClose">닫기</button>
@@ -2480,7 +2484,8 @@ var G = {
   nextRush:60, nextMass:38,
   eclipseT:0, eclipseLife:0, eclipseDmg:0, eclipseRad:0, eclipseAcc:0, eclipseN:0,
   shake:0, shakeMag:0, hurtFlash:0,
-  hitFreeze:0, frenzyT:0
+  hitFreeze:0, frenzyT:0,
+  immT:0, immTold:false  // 기본 캐릭터 면역 팝업 쿨타임 · 첫 안내 여부
 };
 var player = {x:0, y:0, r:7, ax:0, ay:0, faceX:1, faceY:0, anim:0, moving:false, iframe:0};
 var cam = {x:0, y:0};
@@ -2679,7 +2684,7 @@ var CH_NAMES = [
 ];
 
 var CH_DESC = [
-  "아무것도 가진 것 없는 떠돌이. 이제 막 밤에 발을 들였다.",
+  "아무것도 가진 것 없는 떠돌이. 이제 막 밤에 발을 들였다. 아직 박쥐밖에 상대하지 못한다.",
   "손때 묻은 등불 하나로 어둠을 밀어낸다. 빛이 닿는 곳은 아직 안전하다.",
   "성문을 지키던 평범한 파수꾼. 창끝이 아직 조금 떨린다.",
   "숲에서 자란 사냥꾼. 박쥐 한 마리쯤은 겁내지 않는다.",
@@ -3095,6 +3100,7 @@ function openCharDetail(i){
   if (!bs.length) bh = '<span class="chB">고유 능력 없음</span>';
   else for (var k=0; k<bs.length; k++) bh += '<span class="chB">' + bs[k] + '</span>';
   $("chDBonus").innerHTML = bh;
+  if ($("chDRule")) $("chDRule").hidden = (i !== 0);   // 기본 캐릭터에만 면역 규칙 안내
   $("chDDesc").textContent = ch.desc;
   var btn = $("chAct");
   if (i === curChar){ btn.disabled = true; btn.textContent = "✔ 선택됨"; }
@@ -3386,6 +3392,7 @@ function resetGame(){
   G.cap = 200; G.spawnTick = 0; G.rushN = 0; G.massN = 0; G.nextRush = 60; G.nextMass = 38;
   G.eclipseT = 0; G.eclipseLife = 0; G.eclipseAcc = 0; G.eclipseN = 0;
   G.shake = 0; G.shakeMag = 0; G.hurtFlash = 0; G.hitFreeze = 0;
+  G.immT = 0; G.immTold = false;
   G.dmgMul = ps.dmgMul; G.cdMul = 1; G.moveMul = ps.moveMul; G.magnetMul = ps.magnetMul; G.regen = 0;
   player.x = 0; player.y = 0; player.ax = 0; player.ay = 0;
   player.faceX = 1; player.faceY = 0; player.anim = 0; player.moving = false; player.iframe = 0;
@@ -4923,11 +4930,32 @@ function shake(mag, dur){
   G.shake = Math.max(G.shake, dur || 0.22);
 }
 
+/* 기본 캐릭터(방랑자 잭 · CHARS[0])는 기본 몬스터인 박쥐만 처치할 수 있다.
+   다른 캐릭터(curChar > 0)는 모든 몬스터를 정상적으로 잡는다. */
+function basicCharBatsOnly(){ return curChar === 0; }
+function enemyImmune(e){ return !!e && e.type !== 'bat' && basicCharBatsOnly(); }
+
 function hurtEnemy(e, dmg, kx, ky, key, silent){
   if (e.dead) return;
   if (key){
     if (e.hitT[key] > 0) return;
     e.hitT[key] = 0.28;
+  }
+  /* 면역: 체력을 1도 깎지 않고, 넉백도 주지 않는다(그대로 밀고 들어온다).
+     팝업은 0.9초에 한 번만 띄워 화면이 도배되지 않게 한다. */
+  if (enemyImmune(e)){
+    if (G.immT <= 0){
+      G.immT = 0.9;
+      e.flash = 0.7;
+      popup(e.x, e.y - e.r - 3, '면역', '#9fb4ff', true);
+      burst(e.x, e.y - e.r*0.5, 2, '#5a6a9a', 50);
+      if (!silent && Math.random() < 0.5) sfx('hit');
+      if (!G.immTold){
+        G.immTold = true;
+        toast('🦇 기본 캐릭터는 박쥐만 처치할 수 있다', 2200);
+      }
+    }
+    return;
   }
   var crit = Math.random() < 0.08;
   var d = dmg * G.dmgMul * (crit ? 1.9 : 1);
@@ -5700,7 +5728,8 @@ function updateItems(dt){
             var e = enemies[b];
             if (e.dead) continue;
             if (d2(e.x,e.y,P.x,P.y) < Math.pow(Math.hypot(VW,VH)*0.75,2)){
-              hurtEnemy(e, 9999, 0, 0, null); n++;
+              hurtEnemy(e, 9999, 0, 0, null);
+              if (e.dead) n++;   // 기본 캐릭터에게 면역인 적은 세지 않는다
             }
           }
           shake(9, 0.5);
@@ -5774,6 +5803,7 @@ function updateEffects(dt){
 function update(dt){
   G.t += dt;
   if (player.iframe > 0) player.iframe -= dt;
+  if (G.immT > 0) G.immT -= dt;
 
   // 이동 입력 (조이스틱 or 키보드)
   var ax = input.ax, ay = input.ay;
