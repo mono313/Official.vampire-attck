@@ -522,8 +522,10 @@
   .chDBonus{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 2px;}
   .chB{font-family:Galmuri11,monospace;font-size:10px;color:#ffe08a;
     background:rgba(232,182,76,.12);border:1px solid rgba(232,182,76,.4);padding:3px 6px;}
-  .chDRule{display:block;font-family:Galmuri11,monospace;font-size:10.5px;line-height:1.6;letter-spacing:.4px;
+  .chDRule{display:block;font-family:Galmuri11,monospace;font-size:10.5px;line-height:1.6;letter-spacing:.4px;text-align:left;
     color:#9fb4ff;background:rgba(90,120,255,.13);border:1px solid rgba(130,155,255,.45);padding:5px 7px;margin:7px 0 0;}
+  .chDRule .hint{display:block;margin-top:3px;font-size:9.5px;color:#8e9cbe;letter-spacing:.2px;}
+  .chDRule.good{color:#ffd76a;background:rgba(232,182,76,.12);border-color:rgba(232,182,76,.45);}
   .chDRule[hidden]{display:none;}
   .chDDesc{font-size:11.5px;line-height:1.7;color:#bda9b3;margin:8px 0 12px;}
   .chBtn{display:block;width:100%;padding:12px;border-radius:2px;
@@ -893,7 +895,7 @@
         <div class="chDSub" id="chDSub"></div>
         <canvas class="chDBig" id="chBig" width="112" height="168"></canvas>
         <div class="chDBonus" id="chDBonus"></div>
-        <div class="chDRule" id="chDRule" hidden>🦇 기본 몬스터(박쥐)만 처치 가능 · 다른 몬스터는 면역</div>
+        <div class="chDRule" id="chDRule" hidden>🗡️ 박쥐는 정상 피해 · 좀비 이상 상급 몬스터에게 주는 피해는 20%로 약함</div>
         <div class="chDDesc" id="chDDesc"></div>
         <button class="chBtn" id="chAct">선택하기</button>
         <button class="chBtn alt" id="chDClose">닫기</button>
@@ -2484,8 +2486,7 @@ var G = {
   nextRush:60, nextMass:38,
   eclipseT:0, eclipseLife:0, eclipseDmg:0, eclipseRad:0, eclipseAcc:0, eclipseN:0,
   shake:0, shakeMag:0, hurtFlash:0,
-  hitFreeze:0, frenzyT:0,
-  immT:0, immTold:false  // 기본 캐릭터 면역 팝업 쿨타임 · 첫 안내 여부
+  hitFreeze:0, frenzyT:0
 };
 var player = {x:0, y:0, r:7, ax:0, ay:0, faceX:1, faceY:0, anim:0, moving:false, iframe:0};
 var cam = {x:0, y:0};
@@ -2684,7 +2685,7 @@ var CH_NAMES = [
 ];
 
 var CH_DESC = [
-  "아무것도 가진 것 없는 떠돌이. 이제 막 밤에 발을 들였다. 아직 박쥐밖에 상대하지 못한다.",
+  "아무것도 가진 것 없는 떠돌이. 이제 막 밤에 발을 들였다. 박쥐는 잘 잡지만, 좀비 같은 상급 몬스터에게는 피해가 약하게 들어간다.",
   "손때 묻은 등불 하나로 어둠을 밀어낸다. 빛이 닿는 곳은 아직 안전하다.",
   "성문을 지키던 평범한 파수꾼. 창끝이 아직 조금 떨린다.",
   "숲에서 자란 사냥꾼. 박쥐 한 마리쯤은 겁내지 않는다.",
@@ -2839,6 +2840,28 @@ function chBonusText(b){
   }
   return out;
 }
+
+/* ---------- 캐릭터별 상급 몬스터 피해 배율 (2026-12-16) ----------
+   박쥐(기본 몬스터)는 어떤 캐릭터든 100% 피해로 정상 처치.
+   기본 캐릭터(방랑자 잭 · CHARS[0])는 좀비 이상에게 20%, 엘리트·보스에게 15%만 들어가
+   맞기는 해도 잘 안 잡힌다. 해금 캐릭터은 값이 비쌀수록(번호가 클수록) 이 배율이
+   0.55배 → 1.0배 → 1.3배 → 2.5배로 단계적으로 올라가며 더 시원하게 잡린다. */
+var CHAR_MUL_PTS = [[1,0.55],[20,1.00],[40,1.30],[70,1.80],[99,2.50]];
+function charRankMul(i){
+  if (i <= 0) return 0.20;      /* 기본 캐릭터 */
+  if (i >= 99) return 2.50;
+  for (var k=1;k<CHAR_MUL_PTS.length;k++){
+    var a = CHAR_MUL_PTS[k-1], b = CHAR_MUL_PTS[k];
+    if (i <= b[0]) return a[1] + (b[1]-a[1]) * (i - a[0]) / (b[0] - a[0]);
+  }
+  return 2.50;
+}
+function charMulFor(type, i){
+  if (type === 'bat') return 1;              /* 박쥐는 항상 정상 피해 */
+  var m = charRankMul(i === undefined ? curChar : i);
+  return (type === 'elite' || type === 'boss') ? m * 0.75 : m;
+}
+function charMulPct(type, i){ return Math.round(charMulFor(type, i) * 100); }
 
 var CHARS = [];
 (function(){
@@ -3100,7 +3123,17 @@ function openCharDetail(i){
   if (!bs.length) bh = '<span class="chB">고유 능력 없음</span>';
   else for (var k=0; k<bs.length; k++) bh += '<span class="chB">' + bs[k] + '</span>';
   $("chDBonus").innerHTML = bh;
-  if ($("chDRule")) $("chDRule").hidden = (i !== 0);   // 기본 캐릭터에만 면역 규칙 안내
+  if ($("chDRule")){
+    /* 이 캐릭터가 상급 몬스터(박쥐 제외)에게 주는 피해 배율을 한 줄로 보여 준다. */
+    var rm = charMulPct(null, i);
+    $("chDRule").hidden = false;
+    $("chDRule").className = "chDRule" + (rm >= 100 ? " good" : "");
+    $("chDRule").innerHTML = "🗡️ 박쥐는 정상 피해 · 좀비 이상 상급 몬스터에게 주는 피해 " + rm +
+      "% (엘리트·보스 " + charMulPct("elite", i) + "%)" +
+      (i >= 99 ? "" : '<span class="hint">' + (i === 0
+        ? "다른 캐릭터를 해금하면 상급 몬스터에게 점점 더 잘 잡힌다"
+        : "더 비싼 캐릭터일수록 상급 몬스터에게 더 세진다") + "</span>");
+  }
   $("chDDesc").textContent = ch.desc;
   var btn = $("chAct");
   if (i === curChar){ btn.disabled = true; btn.textContent = "✔ 선택됨"; }
@@ -3392,7 +3425,6 @@ function resetGame(){
   G.cap = 200; G.spawnTick = 0; G.rushN = 0; G.massN = 0; G.nextRush = 60; G.nextMass = 38;
   G.eclipseT = 0; G.eclipseLife = 0; G.eclipseAcc = 0; G.eclipseN = 0;
   G.shake = 0; G.shakeMag = 0; G.hurtFlash = 0; G.hitFreeze = 0;
-  G.immT = 0; G.immTold = false;
   G.dmgMul = ps.dmgMul; G.cdMul = 1; G.moveMul = ps.moveMul; G.magnetMul = ps.magnetMul; G.regen = 0;
   player.x = 0; player.y = 0; player.ax = 0; player.ay = 0;
   player.faceX = 1; player.faceY = 0; player.anim = 0; player.moving = false; player.iframe = 0;
@@ -4930,35 +4962,20 @@ function shake(mag, dur){
   G.shake = Math.max(G.shake, dur || 0.22);
 }
 
-/* 기본 캐릭터(방랑자 잭 · CHARS[0])는 기본 몬스터인 박쥐만 처치할 수 있다.
-   다른 캐릭터(curChar > 0)는 모든 몬스터를 정상적으로 잡는다. */
-function basicCharBatsOnly(){ return curChar === 0; }
-function enemyImmune(e){ return !!e && e.type !== 'bat' && basicCharBatsOnly(); }
-
+/* 기본 캐릭터(방랑자 잭 · CHARS[0])는 박쥐만 정상 피해로 잡고, 좀비 이상은 20%·엘리트/보스 15%로 약하다.
+   값이 비쌀수록 상급 몬스터에게 주는 피해가 커지는 것은 charMulFor()가 계산한다. */
 function hurtEnemy(e, dmg, kx, ky, key, silent){
   if (e.dead) return;
   if (key){
     if (e.hitT[key] > 0) return;
     e.hitT[key] = 0.28;
   }
-  /* 면역: 체력을 1도 깎지 않고, 넉백도 주지 않는다(그대로 밀고 들어온다).
-     팝업은 0.9초에 한 번만 띄워 화면이 도배되지 않게 한다. */
-  if (enemyImmune(e)){
-    if (G.immT <= 0){
-      G.immT = 0.9;
-      e.flash = 0.7;
-      popup(e.x, e.y - e.r - 3, '면역', '#9fb4ff', true);
-      burst(e.x, e.y - e.r*0.5, 2, '#5a6a9a', 50);
-      if (!silent && Math.random() < 0.5) sfx('hit');
-      if (!G.immTold){
-        G.immTold = true;
-        toast('🦇 기본 캐릭터는 박쥐만 처치할 수 있다', 2200);
-      }
-    }
-    return;
-  }
   var crit = Math.random() < 0.08;
   var d = dmg * G.dmgMul * (crit ? 1.9 : 1);
+  /* 캐릭터별 배율: 맞는 느낌(히트 표시·넉백·피해 숫자)은 그대로 두고 피해량만 달라진다.
+     박쥐는 100%, 그 외는 charMulFor() (기본 캐릭터 20%/엘리트·보스 15%, 해금 캐릭터는 점점 증가). */
+  var cm = charMulFor(e.type);
+  if (cm !== 1) d = Math.max(1, d * cm);
   e.hp -= d;
   if (!silent) e.flash = 1;   // 지속 피해(이클립스·소용돌이)는 모두 히트 표시를 켜지 않는다
   if (kx || ky){
@@ -5728,8 +5745,7 @@ function updateItems(dt){
             var e = enemies[b];
             if (e.dead) continue;
             if (d2(e.x,e.y,P.x,P.y) < Math.pow(Math.hypot(VW,VH)*0.75,2)){
-              hurtEnemy(e, 9999, 0, 0, null);
-              if (e.dead) n++;   // 기본 캐릭터에게 면역인 적은 세지 않는다
+              hurtEnemy(e, 9999, 0, 0, null); n++;
             }
           }
           shake(9, 0.5);
@@ -5803,7 +5819,6 @@ function updateEffects(dt){
 function update(dt){
   G.t += dt;
   if (player.iframe > 0) player.iframe -= dt;
-  if (G.immT > 0) G.immT -= dt;
 
   // 이동 입력 (조이스틱 or 키보드)
   var ax = input.ax, ay = input.ay;
@@ -7298,6 +7313,7 @@ window.__vs = {
   choose: chooseIndex,
   perm: perm, permStats: permStats, openUpgrades: openUpgrades, buy: buyUpgrade,
   CHARS: CHARS, curChar: function(){ return curChar; }, chUnlocked: function(){ return chUnlocked; },
+  charMul: function(type, i){ return charMulFor(type, i === undefined ? curChar : i); },
   chOwned: function(i){ return chOwned(CHARS[i]); }, chCount: chCount, openChars: openChars,
   charDetail: openCharDetail, chAct: chAct, chPaint: charPaint, charRects: charRects,
   ACH: ACH, STATS: function(){ return stats; }, achGot: function(){ return achGot; },
