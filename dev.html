@@ -209,7 +209,7 @@
   .tBody{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
     padding:calc(var(--pt) + 26px) 22px calc(var(--pb) + 18px);}
   .tLogoBox{width:100%;max-width:344px;margin-top:5vh;}
-  .logoC{display:block;margin:0 auto;filter:drop-shadow(0 0 20px rgba(206,16,46,.5));}
+  .logoC{display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(255,36,66,.55)) drop-shadow(0 0 34px rgba(176,10,40,.42));}
   .tTag{margin-top:16px;font-family:"Kirang Haerang",Galmuri11,cursive;
     font-size:15px;letter-spacing:3px;color:#cf94a2;
     text-shadow:0 0 14px rgba(190,20,50,.85),0 1px 0 #1d0008;}
@@ -2391,7 +2391,7 @@ function drawSky(dt){
   }
 }
 
-/* ---------- 호러 레터링 (5x8 도트 글자 + 피 방울) ---------- */
+/* ---------- 호러 레터링 (5x8 도트 글자 + 피 방울) — 강렬 3D 픽셀 로고 ---------- */
 var GLYPHS = {
   V: ["10001","10001","10001","10001","10001","10001","01010","00100"],
   A: ["01110","10001","10001","11111","10001","10001","10001","10001"],
@@ -2407,24 +2407,41 @@ var GLYPHS = {
 var GH = 8, GW = 5, LGAP = 1;
 var LINE1 = 'VAMPIRE', LINE2 = 'ATTACK';
 var LOGO = {g:null,cell:8,w:0,h:0,cols:41,rows:20,ready:false,
-            cMain:null,cOut:null,cWhite:null,mask:null,r2:0,drips:[],drops:[],t:0};
+            cBake:null,cGlow:null,cWhite:null,mask:null,r2:0,drips:[],drops:[],t:0,pad:8,ox:0,oy:0};
 
-function logoRowColor(fr){
-  var a = [250,241,232], b = [166,16,42];
-  var t = Math.pow(clamp(fr,0,1), 1.45);
-  return 'rgb(' + Math.round(a[0]+(b[0]-a[0])*t) + ',' +
-                  Math.round(a[1]+(b[1]-a[1])*t) + ',' +
-                  Math.round(a[2]+(b[2]-a[2])*t) + ')';
+/* 핏빛 그라데이션: 상단 핏빛 아이보리/본 화이트/연한 로즈 → 중앙 스칼렛·엠버 → 블러드 크림슨 → 하단 다크 버건디 */
+var LOGO_STOPS1 = [
+  [0.00,[255,250,240]],[0.07,[255,236,226]],[0.16,[255,204,202]],
+  [0.27,[255,142,156]],[0.38,[255,72,96]],[0.46,[255,88,62]],
+  [0.55,[231,24,60]],[0.67,[180,14,46]],[0.79,[126,8,30]],
+  [0.90,[78,3,18]],[1.00,[40,1,9]]
+];
+var LOGO_STOPS2 = [
+  [0.00,[255,238,214]],[0.10,[255,190,160]],[0.22,[255,116,92]],
+  [0.34,[255,78,64]],[0.46,[244,40,58]],[0.56,[220,20,54]],
+  [0.68,[176,12,42]],[0.80,[120,7,28]],[0.91,[70,3,16]],
+  [1.00,[34,1,7]]
+];
+
+function logoGrad(g, stops, y0, y1){
+  var gr = g.createLinearGradient(0, y0, 0, y1);
+  for (var i=0;i<stops.length;i++){
+    var c = stops[i][1];
+    gr.addColorStop(stops[i][0], 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')');
+  }
+  return gr;
 }
 
 function logoInit(){
   if (!logoEl) return;
   var box = logoEl.parentElement;
   var bw = (box && box.clientWidth) || (stageEl.clientWidth - 44) || 330;
-  var cell = Math.max(5, Math.floor(bw/41));
-  var cols = 41, rows = 1 + GH + 3 + GH;       // 위 여백1 + 1줄 + 3행 간격 + 2줄
-  var dripRows = 5;
-  var w = cell*cols, h = cell*(rows + dripRows);
+  var PAD = 8;
+  var cols = 41;
+  var cell = Math.max(5, Math.floor((bw - PAD*2)/cols));
+  var rows = 1 + GH + 4 + GH;       // 위 여백1(가시) + VAMPIRE 8 + 간격 4 + ATTACK 8
+  var dripRows = 6;
+  var w = PAD*2 + cell*cols, h = PAD + cell*(rows + dripRows);
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   logoEl.width = Math.round(w*dpr);
   logoEl.height = Math.round(h*dpr);
@@ -2435,26 +2452,25 @@ function logoInit(){
   g.imageSmoothingEnabled = false;
   LOGO.g = g; LOGO.cell = cell; LOGO.w = w; LOGO.h = h;
   LOGO.cols = cols; LOGO.rows = rows; LOGO.dpr = dpr;
+  LOGO.pad = PAD; LOGO.ox = PAD; LOGO.oy = PAD;
+  var ox = PAD, oy = PAD, r, c, i;
 
   // 마스크 (0=빈칸, 1=글자, 2=삐죽 가시)
-  var mask = [], r, c, i;
+  var mask = [];
   for (r=0;r<rows;r++){ var row = []; for (c=0;c<cols;c++) row.push(0); mask.push(row); }
-  var r1 = 1, r2 = 1 + GH + 3;
+  var r1 = 1, r2 = 1 + GH + 4;
   LOGO.r2 = r2;
   var w1 = LINE1.length*GW + (LINE1.length-1)*LGAP;
   var w2 = LINE2.length*GW + (LINE2.length-1)*LGAP;
   var c1 = Math.floor((cols-w1)/2), c2 = Math.floor((cols-w2)/2);
-  LOGO.c1 = c1; LOGO.c2 = c2;
 
   for (i=0;i<LINE1.length;i++){
     var ch = LINE1[i], gx = c1 + i*(GW+LGAP);
     for (r=0;r<GH;r++) for (c=0;c<GW;c++) if (GLYPHS[ch][r][c] === '1') mask[r1+r][gx+c] = 1;
-    // 위쪽 삐죽 가시
     for (c=0;c<GW;c++){
       if (mask[r1][gx+c] === 1 && hash2(gx*7+i, 3) > 0.52 && mask[r1-1][gx+c] === 0) mask[r1-1][gx+c] = 2;
       if (mask[r1][gx+c] === 1 && hash2(gx*5+i, 9) > 0.80) mask[r1-1][gx+c] = 2;
     }
-    // 아래쪽 삐죽 조각
     for (c=0;c<GW;c++){
       if (mask[r1+GH-1][gx+c] === 1 && hash2(gx*11+i, 5) > 0.62 && mask[r1+GH][gx+c] === 0) mask[r1+GH][gx+c] = 2;
     }
@@ -2468,7 +2484,6 @@ function logoInit(){
   }
   LOGO.mask = mask;
 
-  // 그림자·외곽선·본체 캔버스
   var mk = function(){
     var cv2 = document.createElement('canvas');
     cv2.width = w; cv2.height = h;
@@ -2476,36 +2491,132 @@ function logoInit(){
     g2.imageSmoothingEnabled = false;
     return {c:cv2, g:g2};
   };
-  var main = mk(), out = mk(), white = mk();
-  for (r=0;r<rows;r++){
-    for (c=0;c<cols;c++){
-      var v = mask[r][c];
-      if (!v) continue;
-      var x = c*cell, y = r*cell;
-      // 본체
-      var fr;
-      if (r < LOGO.r2) fr = (r - r1)/GH; else fr = (r - LOGO.r2)/GH;
-      var col = v === 2 ? '#8d0a1f' : logoRowColor(fr);
-      main.g.fillStyle = col;
-      main.g.fillRect(x, y, cell, cell);
-      // 금 간 자국
-      if (v === 1 && hash2(c*17+3, r*23+7) > 0.94){
-        main.g.fillStyle = 'rgba(70,4,16,0.85)';
-        main.g.fillRect(x + Math.round(cell*0.2), y + Math.round(cell*0.2), Math.max(1,Math.round(cell*0.6)), Math.max(1,Math.round(cell*0.35)));
-      }
-      // 바닥 피 묻은 테두리
-      if (v === 1 && r === rows-1){
-        main.g.fillStyle = '#7d0618';
-        main.g.fillRect(x, y + cell - Math.max(1,Math.round(cell*0.28)), cell, Math.max(1,Math.round(cell*0.28)));
-      }
-      // 외곽선(2px 확장)
-      out.g.fillStyle = '#1b0209';
-      out.g.fillRect(x-2, y-2, cell+4, cell+4);
-      white.g.fillStyle = '#fff';
-      white.g.fillRect(x, y, cell, cell);
+
+  // 줄별 실루엣(흰색) + 그라데이션 채움
+  var lineFace = function(rowA, rowB, stops, yA, yB){
+    var fc = mk();
+    for (r=rowA;r<=rowB;r++) for (c=0;c<cols;c++){
+      if (!mask[r][c]) continue;
+      fc.g.fillStyle = '#fff';
+      fc.g.fillRect(ox + c*cell, oy + r*cell, cell, cell);
+    }
+    fc.g.globalCompositeOperation = 'source-in';
+    fc.g.fillStyle = logoGrad(fc.g, stops, yA, yB);
+    fc.g.fillRect(0,0,w,h);
+    fc.g.globalCompositeOperation = 'source-over';
+    return fc;
+  };
+
+  var face = mk();
+  var f1 = lineFace(r1-1, r1+GH, LOGO_STOPS1, oy + r1*cell, oy + (r1+GH)*cell);
+  var f2 = lineFace(r2-1, r2+GH-1, LOGO_STOPS2, oy + r2*cell, oy + (r2+GH)*cell);
+  face.g.drawImage(f1.c, 0, 0);
+  face.g.drawImage(f2.c, 0, 0);
+
+  // 가시: 검붉은 가시 + 위쪽 하이라이트
+  for (r=0;r<rows;r++) for (c=0;c<cols;c++){
+    if (mask[r][c] !== 2) continue;
+    var sx = ox + c*cell, sy = oy + r*cell;
+    face.g.fillStyle = '#8e0d21';
+    face.g.fillRect(sx, sy, cell, cell);
+    face.g.fillStyle = 'rgba(255,140,140,0.32)';
+    face.g.fillRect(sx, sy, cell, 1);
+    face.g.fillStyle = 'rgba(30,0,6,0.35)';
+    face.g.fillRect(sx, sy+cell-1, cell, 1);
+  }
+
+  // 픽셀 베벨(각 도트 윗면 밝게·아랫면 어둡게) + 금 간 자국
+  for (r=0;r<rows;r++) for (c=0;c<cols;c++){
+    var v = mask[r][c];
+    if (!v) continue;
+    var x = ox + c*cell, y = oy + r*cell;
+    face.g.fillStyle = 'rgba(255,246,238,0.34)';
+    face.g.fillRect(x, y, cell, 1);
+    face.g.fillStyle = 'rgba(255,246,238,0.14)';
+    face.g.fillRect(x, y, 1, cell);
+    face.g.fillStyle = 'rgba(28,0,6,0.34)';
+    face.g.fillRect(x, y+cell-1, cell, 1);
+    face.g.fillStyle = 'rgba(28,0,6,0.18)';
+    face.g.fillRect(x+cell-1, y, 1, cell);
+    if (v === 1 && hash2(c*17+3, r*23+7) > 0.93){
+      face.g.fillStyle = 'rgba(56,2,12,0.82)';
+      face.g.fillRect(x + Math.round(cell*0.2), y + Math.round(cell*0.2), Math.max(1,Math.round(cell*0.6)), Math.max(1,Math.round(cell*0.35)));
+      face.g.fillStyle = 'rgba(255,210,200,0.22)';
+      face.g.fillRect(x + Math.round(cell*0.2), y + Math.round(cell*0.2) + Math.max(1,Math.round(cell*0.35)), Math.max(1,Math.round(cell*0.6)), 1);
     }
   }
-  LOGO.cMain = main.c; LOGO.cOut = out.c; LOGO.cWhite = white.c;
+
+  // 전체 실루엣(검정) → 외곽선 확장용
+  var sil = mk();
+  for (r=0;r<rows;r++) for (c=0;c<cols;c++){
+    if (!mask[r][c]) continue;
+    sil.g.fillStyle = '#000';
+    sil.g.fillRect(ox + c*cell, oy + r*cell, cell, cell);
+  }
+
+  // 굵은 검정 외곽선 (둥근 사각 확장)
+  var OUT = Math.max(2, Math.round(cell*0.38));
+  var out = mk();
+  for (var dy=-OUT; dy<=OUT; dy++) for (var dx=-OUT; dx<=OUT; dx++){
+    if (dx*dx + dy*dy > OUT*OUT + OUT*0.6) continue;
+    out.g.drawImage(sil.c, dx, dy);
+  }
+  // 검정으로 채우기 (drawImage 된 검정 실루엣 그대로)
+  out.g.globalCompositeOperation = 'source-in';
+  out.g.fillStyle = '#0a0104';
+  out.g.fillRect(0,0,w,h);
+  out.g.globalCompositeOperation = 'source-over';
+
+  // 색 입힌 실루엣(압출·글로우용)
+  var tint = function(color){
+    var t = mk();
+    t.g.drawImage(out.c, 0, 0);
+    t.g.globalCompositeOperation = 'source-in';
+    t.g.fillStyle = color;
+    t.g.fillRect(0,0,w,h);
+    t.g.globalCompositeOperation = 'source-over';
+    return t;
+  };
+  var extA = tint('#8a1022'), extB = tint('#470612'), extC = tint('#160104');
+
+  // 다단 3D 압출(검붉은 → 흑적 → 순흑) + 외곽선 + 글자 굽기
+  var EXT = Math.max(6, Math.round(cell*1.55));
+  var bake = mk();
+  for (var k=EXT; k>=1; k--){
+    var lay = k <= EXT*0.34 ? extA : (k <= EXT*0.68 ? extB : extC);
+    bake.g.drawImage(lay.c, 0, k);
+  }
+  bake.g.drawImage(out.c, 0, 0);
+  bake.g.drawImage(face.c, 0, 0);
+  LOGO.cBake = bake.c;
+
+  // 글로우 실루엣 (선명한 크림슨/스칼렛)
+  var glow = mk();
+  glow.g.drawImage(out.c, 0, 0);
+  glow.g.globalCompositeOperation = 'source-in';
+  glow.g.fillStyle = logoGrad(glow.g, [[0,[255,58,86]],[0.55,[224,24,58]],[1,[150,10,36]]], oy + r1*cell, oy + (r2+GH)*cell);
+  glow.g.fillRect(0,0,w,h);
+  glow.g.globalCompositeOperation = 'source-over';
+  LOGO.cGlow = glow.c;
+  // 글로우는 여기서 한 번 구워 두고(프레임마다 shadowBlur 금지) 알파만 맥동시킨다
+  var bakeGlow = function(color, blur){
+    var gc = mk();
+    gc.g.shadowColor = color; gc.g.shadowBlur = blur;
+    gc.g.drawImage(glow.c, 0, 0);
+    gc.g.drawImage(glow.c, 0, 0);
+    return gc.c;
+  };
+  LOGO.cGlowA = bakeGlow('rgba(255,38,70,0.85)', cell*2.4);
+  LOGO.cGlowB = bakeGlow('rgba(190,12,42,0.55)', cell*5.0);
+
+  // 번개 플래시용 흰 실루엣
+  var white = mk();
+  for (r=0;r<rows;r++) for (c=0;c<cols;c++){
+    if (!mask[r][c]) continue;
+    white.g.fillStyle = '#fff';
+    white.g.fillRect(ox + c*cell, oy + r*cell, cell, cell);
+  }
+  LOGO.cWhite = white.c;
 
   // 피가 흘러내릴 자리 (ATTACK 아래쪽 열)
   LOGO.drips.length = 0;
@@ -2514,12 +2625,12 @@ function logoInit(){
     for (c=0;c<GW;c++) if (mask[r2+GH-1][gx3+c] === 1) cand.push(gx3+c);
     if (!cand.length) continue;
     var n = (hash2(i*5+2, 7) > 0.5) ? 2 : 1;
-    for (var k=0;k<n;k++){
-      var cc = cand[Math.floor(hash2(i*9+k, 3)*cand.length)];
-      var base = 2.2 + hash2(i*7+k, 13)*3.4;
-      LOGO.drips.push({x: cc*cell + cell*0.5, y0: (r2+GH)*cell,
-        d: 0.3 + hash2(i*3+k, 11)*2.0, base: base, max: base,
-        sp: 1.3 + hash2(i*2+k, 17)*1.7});
+    for (var kk=0;kk<n;kk++){
+      var cc = cand[Math.floor(hash2(i*9+kk, 3)*cand.length)];
+      var base = 0.9 + hash2(i*7+kk, 13)*2.6;
+      LOGO.drips.push({x: ox + cc*cell + cell*0.5, y0: oy + (r2+GH)*cell,
+        d: 0.25 + hash2(i*3+kk, 11)*1.9, base: base, max: base,
+        sp: 1.3 + hash2(i*2+kk, 17)*1.7});
     }
   }
   LOGO.drops.length = 0;
@@ -2533,20 +2644,29 @@ function drawLogo(dt){
   var cell = LOGO.cell, i;
   g.clearRect(0,0,LOGO.w,LOGO.h);
 
-  // 붉은 후광
+  // 붉은 후광 (은은하게 맥동)
   var cxp = LOGO.w/2, cyp = LOGO.h*0.44;
-  var p = 0.15 + 0.05*Math.sin(LOGO.t*1.7) + SKY.flash*0.22;
-  var grd = g.createRadialGradient(cxp, cyp, 0, cxp, cyp, LOGO.w*0.66);
+  var p = 0.10 + 0.04*Math.sin(LOGO.t*1.7) + SKY.flash*0.2;
+  var grd = g.createRadialGradient(cxp, cyp, 0, cxp, cyp, LOGO.w*0.7);
   grd.addColorStop(0, 'rgba(214,20,52,' + p.toFixed(3) + ')');
   grd.addColorStop(0.5, 'rgba(120,6,26,' + (p*0.45).toFixed(3) + ')');
   grd.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = grd;
   g.fillRect(0,0,LOGO.w,LOGO.h);
 
-  g.drawImage(LOGO.cOut, 0, 0);
-  g.drawImage(LOGO.cMain, 0, 0);
+  // 선명한 크림슨/스칼렛 글로우 (미리 구운 레이어를 알파 맥동으로)
+  var pulse = 0.82 + 0.18*Math.sin(LOGO.t*1.9) + SKY.flash*0.6;
+  g.globalAlpha = clamp(0.86*pulse + SKY.flash*0.4, 0, 1);
+  g.drawImage(LOGO.cGlowA, 0, 0);
+  g.globalAlpha = clamp(0.60*pulse + SKY.flash*0.3, 0, 1);
+  g.drawImage(LOGO.cGlowB, 0, 0);
+  g.globalAlpha = 1;
+  g.drawImage(LOGO.cGlow, 0, 0);
+
+  // 3D 압출 + 외곽선 + 그라데이션 글자
+  g.drawImage(LOGO.cBake, 0, 0);
   if (SKY.flash > 0.02){
-    g.globalAlpha = SKY.flash*0.5;
+    g.globalAlpha = Math.min(1, SKY.flash*0.5);
     g.drawImage(LOGO.cWhite, 0, 0);
     g.globalAlpha = 1;
   }
@@ -2558,10 +2678,12 @@ function drawLogo(dt){
     if (l.d >= l.max){
       if (LOGO.drops.length < 70) LOGO.drops.push({x: l.x, y: l.y0 + l.max*cell, vy: 26 + Math.random()*34, life: 1.05});
       l.d = 0.25;
-      l.max = l.base + Math.random()*1.7;
+      l.max = l.base + Math.random()*1.4;
       l.sp = 1.2 + Math.random()*1.9;
     }
     var len = l.d*cell;
+    g.fillStyle = '#6d0719';
+    g.fillRect(Math.round(l.x - cell*0.52), l.y0 - 1, Math.max(1,Math.round(cell*1.04)), Math.round(len) + 1);
     g.fillStyle = '#a90f26';
     g.fillRect(Math.round(l.x - cell*0.40), l.y0, Math.max(1,Math.round(cell*0.80)), Math.round(len));
     g.fillStyle = '#e01f3c';
